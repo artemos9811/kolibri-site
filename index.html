@@ -675,7 +675,16 @@
       .st { min-height: 150px; }
       .st.is-open { min-height: 220px; }
       .st__in h3 { white-space: normal; }
-      .c-grid { grid-template-columns: 1fr; }
+      .contacts { padding: 36px 0 44px; }
+      .c-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .c-box:first-child, .c-box:last-child { grid-column: 1 / -1; }
+      .c-box__in { padding: 14px 12px; gap: 8px; }
+      .c-box__row { gap: 7px; }
+      .c-box b { font-size: 14px; white-space: nowrap; }
+      .c-box:first-child b, .c-box:last-child b { font-size: 17px; }
+      .c-box .ico { width: 20px; height: 20px; }
+      .c-box .ico svg { width: 11px; height: 11px; }
+      .c-box .ico--max img { width: 20px; height: 20px; border-radius: 5px; }
       .hero__photos { gap: 8px; }
     }
     @media (max-width: 640px) {
@@ -699,7 +708,6 @@
       <nav class="nav" aria-label="Навигация">
         <a href="uslugi.html">Услуги</a>
         <a href="raboty.html">Наши работы</a>
-        <a href="#cnc">О цехе</a>
         <a href="kontakty.html">Контакты</a>
       </nav>
       <div class="tel-stack">
@@ -1152,7 +1160,7 @@
         duration: 0.7,
         stagger: 0.07,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '.c-grid', start: 'top 86%', once: true }
+        scrollTrigger: { trigger: '.c-grid', start: 'top 92%', once: true }
       });
     }
 

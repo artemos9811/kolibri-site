@@ -325,7 +325,16 @@
       .container { padding: 0 18px; }
       .p-hero { padding: 32px 0 28px; }
       .gal-grid { grid-template-columns: 1fr; gap: 20px; }
-      .c-grid { grid-template-columns: 1fr; }
+      .contacts { padding: 0 0 44px; }
+      .c-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .c-box:first-child, .c-box:last-child { grid-column: 1 / -1; }
+      .c-box__in { padding: 14px 12px; gap: 8px; }
+      .c-box__row { gap: 7px; }
+      .c-box b { font-size: 14px; white-space: nowrap; }
+      .c-box:first-child b, .c-box:last-child b { font-size: 17px; }
+      .c-box .ico { width: 20px; height: 20px; }
+      .c-box .ico svg { width: 11px; height: 11px; }
+      .c-box .ico--max img { width: 20px; height: 20px; border-radius: 5px; }
       .lb-btn { width: 42px; height: 42px; font-size: 18px; }
       .lb-prev { left: 10px; }
       .lb-next { right: 10px; }
@@ -342,7 +351,6 @@
       <nav class="nav" aria-label="Навигация">
         <a href="uslugi.html">Услуги</a>
         <a href="raboty.html" class="is-active">Наши работы</a>
-        <a href="index.html#cnc">О цехе</a>
         <a href="kontakty.html">Контакты</a>
       </nav>
       <div class="tel-stack">

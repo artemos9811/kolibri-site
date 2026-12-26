@@ -95,7 +95,6 @@
     { href: 'index.html', label: 'Главная', active: isHome },
     { href: 'uslugi.html', label: 'Услуги', active: page === 'uslugi.html' || page === 'usluga.html' },
     { href: 'raboty.html', label: 'Наши работы', active: page === 'raboty.html' },
-    { href: isHome ? '#cnc' : 'index.html#cnc', label: 'О цехе', active: false },
     { href: 'kontakty.html', label: 'Контакты', active: page === 'kontakty.html' }
   ];
 

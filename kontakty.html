@@ -112,20 +112,9 @@
     .p-hero h1 span { color: var(--orange); }
     .p-hero__sub { font-size: 15.5px; color: var(--ink-soft); max-width: 480px; line-height: 1.55; }
 
-    /* ================= MAIN VARIANT 4.1 (SWISS SPLIT + MOBILE QUICK ACTIONS) ================= */
+    /* ================= MAIN VARIANT 4.1 (SWISS SPLIT) ================= */
     main { flex: 1; }
     .k-sec { padding: 48px 0 84px; }
-
-    .s41-quick { display: none; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
-    .s41-qbtn {
-      min-height: 54px; border-radius: 10px;
-      border: 1px solid rgba(20, 22, 26, 0.14); background: var(--white);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      font-size: 12px; font-weight: 700; color: var(--ink);
-    }
-    .s41-qbtn .ico { width: 22px; height: 22px; }
-    .s41-qbtn .ico--max img { width: 22px; height: 22px; }
-    .s41-qbtn--call { background: var(--orange); border-color: var(--orange); color: #fff; }
 
     .s41-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 40px; align-items: stretch; }
     .sw-rows { border-top: 1px solid var(--line); display: flex; flex-direction: column; }
@@ -191,7 +180,6 @@
       .nav { display: none; }
       .header__in { height: 70px; }
       .logo img { height: 38px; }
-      .s41-quick { display: grid; }
       .s41-grid { grid-template-columns: 1fr; gap: 26px; }
       .map-frame, .map-frame iframe { min-height: 320px; }
     }
@@ -219,7 +207,6 @@
       <nav class="nav" aria-label="Навигация">
         <a href="uslugi.html">Услуги</a>
         <a href="raboty.html">Наши работы</a>
-        <a href="index.html#cnc">О цехе</a>
         <a href="kontakty.html" class="is-active">Контакты</a>
       </nav>
       <div class="tel-stack">
@@ -246,21 +233,9 @@
       </div>
     </section>
 
-    <!-- VARIANT 4.1: SWISS SPLIT + MOBILE QUICK ACTIONS -->
+    <!-- VARIANT 4.1: SWISS SPLIT -->
     <section class="k-sec">
       <div class="container">
-        <div class="s41-quick">
-          <a href="tel:+79128712225" class="s41-qbtn s41-qbtn--call">Позвонить</a>
-          <a href="#" class="s41-qbtn">
-            <span class="ico ico--tg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6c.3-1.2-.9-2.2-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.6 4.5 3.3c.9.7 2.2.2 2.4-.9l1.2-14.6z"/></svg></span>
-            Telegram
-          </a>
-          <a href="#" class="s41-qbtn">
-            <span class="ico ico--max"><img src="max-logo.svg" alt="MAX" /></span>
-            MAX
-          </a>
-        </div>
-
         <div class="s41-grid">
           <div class="sw-rows">
             <a href="tel:+79128712225" class="sw-row">
