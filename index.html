@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>РПК «Колибри» — Наружная реклама, ЧПУ и брендирование авто в Ижевске</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Onest:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --soft: #F4F5F7;
+      --ink: #14161A;
+      --ink-soft: #4B505B;
+      --muted: #7B818E;
+      --line: #E6E7EC;
+      --dark: #16181D;
+      --orange: #EE7012;
+      --orange-h: #D96008;
+      --amber: #F59F37;
+      --r: 10px;
+      --f-main: 'Golos Text', sans-serif;
+      --f-num: 'Onest', sans-serif;
+      --f-meta: 'IBM Plex Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--orange); color: #fff; }
+    body {
+      font-family: var(--f-main);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ================= HEADER (Stage 3 locked + smooth condense on scroll) ================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .header.is-scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 8px 28px rgba(20, 22, 26, 0.06);
+    }
+    .header__in {
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .header.is-scrolled .header__in { height: 70px; }
+    .logo img { height: 46px; width: auto; transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .header.is-scrolled .logo img { height: 38px; }
+    .scroll-prog {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--orange));
+      transform-origin: left;
+    }
+    .nav {
+      display: flex;
+      gap: 44px;
+      font-family: var(--f-meta);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .nav a { transition: color 0.15s; white-space: nowrap; }
+    .nav a:hover { color: var(--orange); }
+
+    .tel-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    .tel-link {
+      font-family: var(--f-num);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+    .tel-link:hover { color: var(--orange); }
+    .icons { display: flex; gap: 7px; align-items: center; }
+    .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      transition: transform 0.15s ease;
+    }
+    .ico:hover { transform: translateY(-1.5px); }
+    .ico--vk { background: #0077FF; color: #fff; border-radius: 5px; }
+    .ico svg { width: 12px; height: 12px; display: block; }
+    .ico--max img { width: 20px; height: 20px; border-radius: 5px; }
+
+    /* ================= HERO (Stage 4 + Form Placement #4 locked) ================= */
+    .hero {
+      padding: 52px 0 48px;
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 48px;
+      align-items: start;
+    }
+    .hero__title {
+      font-size: clamp(36px, 4.3vw, 54px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 22px;
+      text-wrap: balance;
+    }
+    .hero__accent { color: var(--orange); }
+    .hero__pts {
+      display: grid;
+      gap: 9px;
+      margin-bottom: 28px;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+    .hero__pts div::before {
+      content: "— ";
+      color: var(--orange);
+      font-weight: 800;
+    }
+    .hero__photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .hero__photo {
+      border-radius: var(--r);
+      overflow: hidden;
+      background: var(--dark);
+      aspect-ratio: 4 / 3;
+    }
+    .hero__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero__photo:hover img { transform: scale(1.05); }
+
+    /* Locked LED-Glow Form #2 (Unified proximity LED border + compact surface glow) */
+    .form-wrap {
+      --cx: -999px;
+      --cy: -999px;
+      padding: 1.5px;
+      border-radius: 14px;
+      background: radial-gradient(210px circle at var(--cx) var(--cy), rgba(245,159,55,0.95), rgba(238,112,18,0.42) 40%, rgba(255,255,255,0.10) 75%);
+      box-shadow: 0 22px 48px rgba(22, 24, 29, 0.2);
+    }
+    .form {
+      background: radial-gradient(200px circle at var(--cx) var(--cy), rgba(238,112,18,0.22), transparent 60%), #13151A;
+      color: #fff;
+      border-radius: 12.5px;
+      padding: 22px;
+      display: grid;
+      gap: 11px;
+    }
+    .form__live {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--f-meta);
+      font-size: 13px;
+      font-weight: 500;
+      color: #E2E8F0;
+    }
+    .form__live i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      display: inline-block;
+    }
+    .form__seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .form__seg button {
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: #9CA3B0;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .form__seg button.is-on {
+      border-color: var(--orange);
+      background: rgba(238, 112, 18, 0.16);
+      color: #fff;
+    }
+    .form input {
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      font-size: 14px;
+    }
+    .form input:focus { outline: none; border-color: var(--amber); }
+    .form input.num { font-family: var(--f-num); font-weight: 600; }
+    .form__btn {
+      height: 48px;
+      border: none;
+      border-radius: 8px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(238, 112, 18, 0.35);
+      transition: background 0.15s;
+    }
+    .form__btn:hover { background: var(--orange-h); }
+    .form__ok {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86EFAC;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .form__consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.52);
+      cursor: pointer;
+    }
+    .form input[type="checkbox"].form__cb {
+      width: 14px;
+      height: 14px;
+      min-width: 14px;
+      padding: 0;
+      margin-top: 1px;
+      opacity: 0.65;
+      accent-color: var(--orange);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .form__consent.is-err { color: #FCA5A5; }
+    .form input[type="checkbox"].form__cb.is-err { outline: 1.5px solid #EF4444; opacity: 1; }
+    .form__consent a { color: rgba(255, 255, 255, 0.72); text-decoration: underline; text-underline-offset: 2px; transition: color 0.15s; }
+    .form__consent a:hover { color: var(--amber); }
+
+    /* ================= SERVICES: 5 EXPANDING STRIPS (Stage 5 #3 locked) ================= */
+    .services {
+      padding: 56px 0 84px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .sec-h2 {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+    .sec-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--orange);
+      white-space: nowrap;
+    }
+    .sec-link:hover { text-decoration: underline; }
+
+    .strips {
+      display: flex;
+      gap: 10px;
+      height: 410px;
+    }
+    .st {
+      position: relative;
+      flex: 1;
+      border-radius: var(--r);
+      overflow: hidden;
+      background: var(--dark);
+      color: #fff;
+      border-top: 3px solid transparent;
+      cursor: pointer;
+      transition: flex 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s;
+    }
+    .st.is-open {
+      flex: 4;
+      border-top-color: var(--orange);
+    }
+    .st > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.48);
+      transition: filter 0.4s, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .st.is-open > img {
+      filter: brightness(0.84);
+      transform: scale(1.02);
+    }
+    .st::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 44%, rgba(22, 24, 29, 0.92));
+    }
+    .st__in {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .st__in h3 {
+      font-size: clamp(16px, 1.5vw, 20px);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .st__in p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 6px;
+      max-width: 380px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: opacity 0.3s, max-height 0.4s;
+    }
+    .st.is-open .st__in p {
+      max-height: 60px;
+      opacity: 1;
+    }
+
+    /* ================= CLIENTS MARQUEE (Slim, transparent, no borders, right after Hero) ================= */
+    .trust {
+      background: transparent;
+      color: var(--ink);
+      padding: 18px 0 20px;
+      text-align: center;
+    }
+    .trust__k {
+      font-family: var(--f-meta);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .mw {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .mq {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      width: max-content;
+      animation: goL 30s linear infinite;
+      font-family: var(--f-num);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .mq span { white-space: nowrap; }
+    @keyframes goL { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ================= CNC BLUEPRINT DRAW SECTION (Locked Motion + Unified LED Glow) ================= */
+    .cnc-sec { padding: 0 0 76px; }
+    .cnc-wrap {
+      --cx: -999px;
+      --cy: -999px;
+      padding: 1.5px;
+      border-radius: 17px;
+      background: radial-gradient(210px circle at var(--cx) var(--cy), rgba(245,159,55,0.95), rgba(238,112,18,0.42) 40%, rgba(255,255,255,0.09) 75%);
+      box-shadow: 0 20px 48px rgba(14, 17, 23, 0.16);
+    }
+    .cnc-stage {
+      background:
+        radial-gradient(200px circle at var(--cx) var(--cy), rgba(238,112,18,0.22), transparent 60%),
+        linear-gradient(rgba(255,255,255,0.038) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.038) 1px, transparent 1px),
+        #0E1117;
+      background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+      border-radius: 15.5px;
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+    }
+    .cnc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .cnc-specs {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.82);
+    }
+    .cnc-specs b { color: var(--orange); font-weight: 600; }
+    .cnc-replay {
+      font-family: var(--f-meta);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .cnc-replay:hover { border-color: var(--orange); color: var(--amber); }
+    .cnc-svg { width: 100%; height: auto; display: block; max-height: 250px; }
+
+    /* ================= REVIEWS RIBBON (Option #6: Drag + Side Arrows, NO rating) ================= */
+    .reviews {
+      padding: 72px 0 20px;
+      background: var(--white);
+    }
+    .ym-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FC3F1D;
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .ribbon-shell {
+      position: relative;
+    }
+    .ribbon-mask {
+      overflow: hidden;
+      padding: 6px 0;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .ribbon-mask.is-dragging { cursor: grabbing; }
+    .ribbon-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      will-change: transform;
+    }
+    .rib-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(20, 22, 26, 0.12);
+      transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.18s;
+    }
+    .rib-arrow:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+      transform: translateY(-50%) scale(1.06);
+    }
+    .rib-arrow--prev { left: 20px; }
+    .rib-arrow--next { right: 20px; }
+    .rib-arrow svg { width: 18px; height: 18px; display: block; }
+    .rib-card {
+      width: min(390px, calc(100vw - 44px));
+      flex-shrink: 0;
+      padding: 24px;
+      border-radius: var(--r);
+      background: var(--white);
+      border: 1px solid rgba(20, 22, 26, 0.11);
+      box-shadow: 0 8px 24px rgba(20, 22, 26, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .rib-card:hover {
+      border-color: var(--orange);
+      box-shadow: 0 12px 30px rgba(238, 112, 18, 0.10);
+    }
+    .rib-card p { font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+    .rib-card__foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .rib-card__foot strong { font-size: 14px; display: block; color: var(--ink); }
+    .rib-card__foot span { font-size: 12px; color: var(--muted); }
+
+    /* ================= CONTACTS & FOOTER (Dark Graphite + LED Cursor Motion like Hero Form) ================= */
+    .contacts {
+      padding: 68px 0;
+      background: var(--white);
+    }
+    .c-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .c-box {
+      --cx: -999px;
+      --cy: -999px;
+      position: relative;
+      padding: 1.5px;
+      border-radius: 13px;
+      background: radial-gradient(300px circle at var(--cx) var(--cy), rgba(245,159,55,0.95), rgba(238,112,18,0.45) 40%, rgba(255,255,255,0.09) 75%);
+      box-shadow: 0 14px 32px rgba(22, 24, 29, 0.14);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+    }
+    .c-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(22, 24, 29, 0.22);
+    }
+    .c-box__in {
+      height: 100%;
+      padding: 23px;
+      border-radius: 11.5px;
+      background: radial-gradient(320px circle at var(--cx) var(--cy), rgba(238,112,18,0.28), transparent 65%), #13151A;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .c-box small {
+      font-family: var(--f-meta);
+      font-size: 11px;
+      font-weight: 600;
+      color: #9CA3B0;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .c-box b {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .c-box b.num { font-family: var(--f-num); }
+    .c-box__row { display: flex; align-items: center; gap: 11px; }
+    .c-box .ico { width: 26px; height: 26px; }
+    .c-box .ico svg { width: 14px; height: 14px; }
+    .c-box .ico--max img { width: 26px; height: 26px; border-radius: 6px; }
+
+    .footer {
+      background: var(--dark);
+      color: #8F96A3;
+      padding: 24px 0 20px;
+      font-family: var(--f-meta);
+      font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer__in {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+    }
+    .footer__sub {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      color: #7B818E;
+    }
+    .footer__legal { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .footer a:hover { color: var(--amber); }
+
+    /* Masked line reveal + GPU parallax layers */
+    .line-mask {
+      display: block;
+      overflow: hidden;
+    }
+    .line-mask > span {
+      display: block;
+      will-change: transform;
+    }
+    .hero__photo img {
+      height: 118%;
+      transform: translateY(-9%);
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mq { animation: none; }
+      .hero__photo img { height: 100%; transform: none; }
+    }
+
+    @media (max-width: 1024px) {
+      .hero__grid { grid-template-columns: 1fr; gap: 36px; }
+      .nav { display: none; }
+      .c-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .container { padding: 0 18px; }
+      .strips { flex-direction: column; height: auto; }
+      .st { min-height: 150px; }
+      .st.is-open { min-height: 220px; }
+      .st__in h3 { white-space: normal; }
+      .c-grid { grid-template-columns: 1fr; }
+      .hero__photos { gap: 8px; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 32px 0 36px; }
+      .sec-link { white-space: normal; line-height: 1.4; }
+      .cnc-stage { padding: 20px 16px; }
+      .cnc-specs { gap: 10px 14px; font-size: 11px; }
+      .rib-arrow { width: 36px; height: 36px; }
+      .rib-arrow--prev { left: 8px; }
+      .rib-arrow--next { right: 8px; }
+      .footer__in, .footer__sub { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOCKED HEADER -->
+  <header class="header">
+    <div class="container header__in">
+      <a href="#" class="logo"><img src="https://kolibri-reklama.ru/img/logo.png" alt="РПК Колибри" /></a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="uslugi.html">Услуги</a>
+        <a href="raboty.html">Наши работы</a>
+        <a href="#cnc">О цехе</a>
+        <a href="kontakty.html">Контакты</a>
+      </nav>
+      <div class="tel-stack">
+        <a href="tel:+79128712225" class="tel-link">+7 (912) 871-22-25</a>
+        <div class="icons">
+          <a href="#" class="ico ico--max" title="MAX" aria-label="MAX"><img src="max-logo.svg" alt="MAX" /></a>
+          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
+        </div>
+      </div>
+      <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <div class="scroll-prog" id="scrollProg"></div>
+  </header>
+
+  <!-- LOCKED HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <h1 class="hero__title">
+          <span class="line-mask"><span>Вывеска для бизнеса —</span></span>
+          <span class="line-mask"><span class="hero__accent">без задержек</span></span>
+        </h1>
+        <div class="hero__pts">
+          <div>Световые буквы и помощь с согласованием в Администрации Ижевска</div>
+          <div>Фрезерная и лазерная резка ЧПУ: акрил, фанера 3–10 мм, ПВХ, композит</div>
+          <div>Собственный тёплый бокс для оклейки авто круглый год</div>
+        </div>
+        <div class="hero__photos">
+          <div class="hero__photo"><img src="https://kolibri-reklama.ru/img/works/g/svetovye-bukvy-3-800.webp" alt="Световые буквы CFMOTO" /></div>
+          <div class="hero__photo"><img src="https://kolibri-reklama.ru/img/works/g/rezka-gravirovka-1-800.webp" alt="ЧПУ резка OMODA" /></div>
+          <div class="hero__photo"><img src="https://kolibri-reklama.ru/img/works/g/brendirovanie-avto-9-800.webp" alt="Брендирование авто DPD" /></div>
+        </div>
+      </div>
+
+      <div class="form-wrap" data-led-glow>
+        <form class="form" onsubmit="event.preventDefault(); const cb=this.querySelector('.form__cb'), lbl=this.querySelector('.form__consent'), ok=document.getElementById('fOk'); if(!cb.checked){ cb.classList.add('is-err'); lbl.classList.add('is-err'); ok.style.display='none'; cb.focus(); return; } cb.classList.remove('is-err'); lbl.classList.remove('is-err'); ok.style.display='block';">
+          <div class="form__live"><i></i>Бесплатный замер · ответим в рабочий день</div>
+          <div class="form__seg">
+            <button type="button" class="is-on" onclick="togSeg(this)">Есть фото / макет</button>
+            <button type="button" onclick="togSeg(this)">Нужен замер</button>
+          </div>
+          <input type="text" placeholder="Кратко о задаче" required />
+          <input class="num" type="tel" placeholder="+7 (___) ___-__-__" required />
+          <label class="form__consent"><input type="checkbox" class="form__cb" onchange="if(this.checked){this.classList.remove('is-err');this.parentElement.classList.remove('is-err');}" /><span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие</a> на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+          <button type="submit" class="form__btn">Рассчитать стоимость</button>
+          <div id="fOk" class="form__ok">Заявка принята! Менеджер свяжется с вами в рабочий день.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIM CLIENTS MARQUEE (Transparent, compact, right after Hero) -->
+  <section class="trust" id="clients">
+    <div class="trust__k">Нам доверяют компании Ижевска</div>
+    <div class="mw">
+      <div class="mq" id="marqueeTrack">
+        <span>Талан</span><span>CFMOTO</span><span>Энергогарант</span><span>DPD</span><span>ИКУР</span><span>Хлебница</span><span>Академика</span><span>anex</span><span>HydroCube</span><span>ЭЛЕКТРОГРАД PRO</span>
+        <span>Талан</span><span>CFMOTO</span><span>Энергогарант</span><span>DPD</span><span>ИКУР</span><span>Хлебница</span><span>Академика</span><span>anex</span><span>HydroCube</span><span>ЭЛЕКТРОГРАД PRO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCKED SERVICES: 5 EXPANDING STRIPS (Zero photo overlap with Hero!) -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-h2">Направления производства</h2>
+        <a href="uslugi.html" class="sec-link">Все 12 услуг цеха →</a>
+      </div>
+
+      <div class="strips">
+        <div class="st is-open" onmouseenter="openSt(this)" onclick="openSt(this)">
+          <img src="https://kolibri-reklama.ru/img/works/g/svetovye-bukvy-2-800.webp" alt="Световые буквы ИКУР" />
+          <div class="st__in">
+            <h3>Световые буквы</h3>
+            <p>Замер, помощь с согласованием в администрации, влагозащищённые LED до 50 000 ч и монтаж.</p>
+          </div>
+        </div>
+
+        <div class="st" onmouseenter="openSt(this)" onclick="openSt(this)">
+          <img src="https://kolibri-reklama.ru/img/works/g/rezka-gravirovka-2-800.webp" alt="Лазерная гравировка QR" />
+          <div class="st__in">
+            <h3>ЧПУ и лазер</h3>
+            <p>Фанера 3–10 мм без сколов, акрил, композит, бейджи и QR-таблички.</p>
+          </div>
+        </div>
+
+        <div class="st" onmouseenter="openSt(this)" onclick="openSt(this)">
+          <img src="https://kolibri-reklama.ru/img/works/g/brendirovanie-avto-14-800.webp" alt="Оклейка авто АК Автокрафт" />
+          <div class="st__in">
+            <h3>Оклейка авто</h3>
+            <p>Свой тёплый бокс на ул. Пойма, 75г — брендируем транспорт круглый год.</p>
+          </div>
+        </div>
+
+        <div class="st" onmouseenter="openSt(this)" onclick="openSt(this)">
+          <img src="https://kolibri-reklama.ru/img/works/g/obemnye-bukvy-6-800.webp" alt="Фасадная вывеска Энергогарант" />
+          <div class="st__in">
+            <h3>Вывески</h3>
+            <p>Композитные фризы, световые короба, витрины и полный комплект для офиса.</p>
+          </div>
+        </div>
+
+        <div class="st" onmouseenter="openSt(this)" onclick="openSt(this)">
+          <img src="https://kolibri-reklama.ru/img/works/g/polotna-9-800.webp" alt="Баннер OMODA JAECOO" />
+          <div class="st__in">
+            <h3>Баннеры</h3>
+            <p>Широкоформатная печать, монтаж на металлокаркас/брус и мобильные X-стенды.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCKED CNC BLUEPRINT MOTION SECTION (DrawSVG + MotionPath + ScrambleText) -->
+  <section class="cnc-sec" id="cnc">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-h2">Свой ЧПУ и согласование под ключ</h2>
+        <span class="sec-link">Собственный станок ЧПУ · Чертежи для УАиГ Ижевска</span>
+      </div>
+      <div class="cnc-wrap" data-led-glow>
+        <div class="cnc-stage">
+        <div class="cnc-top">
+          <div class="cnc-specs">
+            <span>ОБЪЕКТ: <b id="scram1">ЭЛЕКТРОГРАД PRO</b></span>
+            <span>ШИРИНА: <b id="scram2">6 750 мм</b></span>
+            <span>МАТЕРИАЛ: <b id="scram3">АКРИЛ · КОМПОЗИТ</b></span>
+          </div>
+          <button type="button" class="cnc-replay" id="replayCnc">Повторить рез ↻</button>
+        </div>
+        <svg class="cnc-svg" viewBox="0 0 1100 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Чертёж согласования вывески ЭЛЕКТРОГРАД PRO">
+          <defs>
+            <filter id="sparkGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" result="blur" />
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path class="cnc-dim" d="M60 36 H1040 M60 24 V48 M1040 24 V48" stroke="rgba(245,159,55,0.55)" stroke-width="1.2" />
+          <text x="550" y="26" text-anchor="middle" fill="#F59F37" font-family="IBM Plex Mono, monospace" font-size="13">6 750 мм · СОГЛАСОВАНО УАиГ ИЖЕВСКА</text>
+          <path id="cncMainPath" d="M70 68 H1030 V202 H70 Z" stroke="#EE7012" stroke-width="2.5" />
+          <path class="cnc-letter" d="M125 172 V98 H182 M125 134 H172 M125 172 H184" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="cnc-letter" d="M214 172 L246 98 L278 172" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="cnc-letter" d="M312 172 V98 H368 M312 134 H358 M312 172 H370" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="cnc-letter" d="M404 172 V98 M404 136 L456 98 M424 122 L462 172" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="cnc-letter" d="M490 98 H554 M522 98 V172" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+          <path class="cnc-letter" d="M586 172 V98 H634 C652 98 652 138 634 138 H586" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="cnc-letter" d="M686 135 A36 36 0 1 0 758 135 A36 36 0 1 0 686 135" stroke="#FFFFFF" stroke-width="3" />
+          <path class="cnc-letter" d="M804 172 V98 H856 C874 98 874 138 856 138 H804 M840 138 L872 172" stroke="#EE7012" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="cnc-letter" d="M906 135 A36 36 0 1 0 978 135 A36 36 0 1 0 906 135" stroke="#EE7012" stroke-width="3" />
+          <circle id="cncSpark" r="7" fill="#FFF" stroke="#EE7012" stroke-width="4" filter="url(#sparkGlow)" />
+        </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCKED REVIEWS: Option #6 Drag + Side Arrows Ribbon (NO rating / NO stars) -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-h2">Отзывы с Яндекс Карт</h2>
+      </div>
+    </div>
+    <div class="ribbon-shell">
+      <button type="button" class="rib-arrow rib-arrow--prev" id="revPrev" aria-label="Предыдущий отзыв">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="ribbon-mask" id="reviewMask">
+        <div class="ribbon-track" id="reviewTrack">
+        <article class="rib-card">
+          <p>«Я очень доволен работой, Светящийся баннер получился просто потрясающим — ярким, эффектным и привлекающим внимание. Команда проявила профессионализм, учла все мои пожелания и вложила реальные усилия в создание действительно качественного продукта. Результат превзошел все ожидания! Обязательно обращусь снова и рекомендую эту компанию всем, кому нужен эффективный и яркий рекламный носитель.»</p>
+          <div class="rib-card__foot"><div><strong>Константин Б.</strong><span>Яндекс Карты · 25 августа</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«Заказывали детали для радиаторов — всё супер! Сделали как надо, подошли идеально, ничего переделывать не пришлось. И самое приятное: на сообщения отвечают сразу, не надо сидеть и ждать. Сроки тоже не сорвали. Однозначно советую!»</p>
+          <div class="rib-card__foot"><div><strong>Анастасия Кальтымова</strong><span>Яндекс Карты · 21 октября</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«Хороший мастер по вырезке, все доходчиво объясняет и помогает найти лучший вариант по решении задачи! Рекомендую так же хоббистам которые занимаются макетированием самолётов, кораблей и тд тп.»</p>
+          <div class="rib-card__foot"><div><strong>Александр А.</strong><span>Яндекс Карты · 21 сентября</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«Отличная работа! Пообедать не успел- пишут: приезжайте, заказ готов! :) Все объяснили , растолковали, как лучше сделать, какой вариант выбрать для моей задачи. Спасибо.»</p>
+          <div class="rib-card__foot"><div><strong>роман оралов</strong><span>Яндекс Карты · 25 августа</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«К Дмитрию обращаюсь не первый раз за рекламными наклейками для автомобиля! Всегда всё быстро и качественно, благодарю ✅»</p>
+          <div class="rib-card__foot"><div><strong>kiryshakatysha</strong><span>Яндекс Карты · 17 сентября</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«Профессионалы своего дела, без лишних слов разобрались с моей проблемой и все решили, рекомендую.»</p>
+          <div class="rib-card__foot"><div><strong>Антон К.</strong><span>Яндекс Карты · 8 сентября</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«Единственная компания, которая быстро отвечала на письма и сделала заказ за 30 минут. Сделали все как мы хотели. И по размерам и по текстуре банера и за скорость 100 баллов!!! Спасибо Вам большое!»</p>
+          <div class="rib-card__foot"><div><strong>Лия Шафер</strong><span>Яндекс Карты · 29 августа 2021</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <!-- seamless loop duplicate -->
+        <article class="rib-card">
+          <p>«Я очень доволен работой, Светящийся баннер получился просто потрясающим — ярким, эффектным и привлекающим внимание. Команда проявила профессионализм, учла все мои пожелания и вложила реальные усилия в создание действительно качественного продукта. Результат превзошел все ожидания! Обязательно обращусь снова и рекомендую эту компанию всем, кому нужен эффективный и яркий рекламный носитель.»</p>
+          <div class="rib-card__foot"><div><strong>Константин Б.</strong><span>Яндекс Карты · 25 августа</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«Заказывали детали для радиаторов — всё супер! Сделали как надо, подошли идеально, ничего переделывать не пришлось. И самое приятное: на сообщения отвечают сразу, не надо сидеть и ждать. Сроки тоже не сорвали. Однозначно советую!»</p>
+          <div class="rib-card__foot"><div><strong>Анастасия Кальтымова</strong><span>Яндекс Карты · 21 октября</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«Хороший мастер по вырезке, все доходчиво объясняет и помогает найти лучший вариант по решении задачи! Рекомендую так же хоббистам которые занимаются макетированием самолётов, кораблей и тд тп.»</p>
+          <div class="rib-card__foot"><div><strong>Александр А.</strong><span>Яндекс Карты · 21 сентября</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«Отличная работа! Пообедать не успел- пишут: приезжайте, заказ готов! :) Все объяснили , растолковали, как лучше сделать, какой вариант выбрать для моей задачи. Спасибо.»</p>
+          <div class="rib-card__foot"><div><strong>роман оралов</strong><span>Яндекс Карты · 25 августа</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«К Дмитрию обращаюсь не первый раз за рекламными наклейками для автомобиля! Всегда всё быстро и качественно, благодарю ✅»</p>
+          <div class="rib-card__foot"><div><strong>kiryshakatysha</strong><span>Яндекс Карты · 17 сентября</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«Профессионалы своего дела, без лишних слов разобрались с моей проблемой и все решили, рекомендую.»</p>
+          <div class="rib-card__foot"><div><strong>Антон К.</strong><span>Яндекс Карты · 8 сентября</span></div><span class="ym-dot">Я</span></div>
+        </article>
+        <article class="rib-card">
+          <p>«Единственная компания, которая быстро отвечала на письма и сделала заказ за 30 минут. Сделали все как мы хотели. И по размерам и по текстуре банера и за скорость 100 баллов!!! Спасибо Вам большое!»</p>
+          <div class="rib-card__foot"><div><strong>Лия Шафер</strong><span>Яндекс Карты · 29 августа 2021</span></div><span class="ym-dot">Я</span></div>
+        </article>
+      </div>
+    </div>
+      <button type="button" class="rib-arrow rib-arrow--next" id="revNext" aria-label="Следующий отзыв">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- LOCKED CONTACTS (4 dark graphite LED-glow cards matching Hero Form) -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="c-grid">
+        <a href="tel:+79128712225" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Телефон производства</small>
+            <b class="num">+7 (912) 871-22-25</b>
+          </div>
+        </a>
+        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Соцсеть</small>
+            <div class="c-box__row">
+              <span class="ico ico--vk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></span>
+              <b>ВКонтакте ↗</b>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Мессенджер</small>
+            <div class="c-box__row">
+              <span class="ico ico--max"><img src="max-logo.svg" alt="MAX" /></span>
+              <b>MAX</b>
+            </div>
+          </div>
+        </a>
+        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Цех в Ижевске</small>
+            <b>ул. Пойма, 75г ↗</b>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCKED FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__in">
+        <span>© 2026 РПК «Колибри» · ИП Анисимова Мария Юрьевна</span>
+        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
+      </div>
+      <div class="footer__sub">
+        <span>ОГРНИП 310184109500070 · ИНН 183511414748</span>
+        <span class="footer__legal"><a href="privacy.html">Политика обработки ПДн</a><a href="consent.html">Согласие на обработку ПДн</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hdr = document.querySelector('.header');
+    const prog = document.getElementById('scrollProg');
+
+    if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
+      const gsPlugins = [
+        window.ScrollTrigger, window.DrawSVGPlugin,
+        window.MotionPathPlugin, window.ScrambleTextPlugin
+      ].filter(Boolean);
+      gsap.registerPlugin(...gsPlugins);
+
+      // 1. Silky, lag-free Lenis scroll (no CSS scroll-behavior conflict, GPU-only updates)
+      const lenis = new Lenis({
+        lerp: 0.085,
+        wheelMultiplier: 1,
+        smoothWheel: true
+      });
+
+      lenis.on('scroll', ({ scroll, limit }) => {
+        ScrollTrigger.update();
+        hdr.classList.toggle('is-scrolled', scroll > 24);
+        if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
+      });
+
+      gsap.ticker.add(time => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+
+      // Smooth anchor links via Lenis
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const id = a.getAttribute('href');
+          if (id && id.length > 1 && document.querySelector(id)) {
+            e.preventDefault();
+            lenis.scrollTo(id, { offset: -74, duration: 1.2 });
+          }
+        });
+      });
+
+      // 2. Masked Hero entrance
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      tl.from('.line-mask > span', { yPercent: 115, duration: 0.9, stagger: 0.1 })
+        .from('.hero__pts div', { y: 16, opacity: 0, duration: 0.65, stagger: 0.07 }, '-=0.55')
+        .from('.hero__photo', { y: 22, opacity: 0, duration: 0.75, stagger: 0.07 }, '-=0.5')
+        .from('.form-wrap', { y: 24, opacity: 0, duration: 0.85 }, '-=0.7');
+
+      // 3. GPU-only scroll-scrub parallax inside Hero photos
+      gsap.utils.toArray('.hero__photo img').forEach((img, idx) => {
+        gsap.to(img, {
+          yPercent: 12 + idx * 3,
+          ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+        });
+      });
+
+      // 4. Staggered entrance for 5 Expanding Strips
+      gsap.from('.st', {
+        y: 36,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.06,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.strips', start: 'top 84%', once: true }
+      });
+
+      // 4b. Locked CNC DrawSVG + MotionPath + ScrambleText
+      if (window.DrawSVGPlugin && window.MotionPathPlugin) {
+        const playCnc = () => {
+          const cncTl = gsap.timeline();
+          cncTl.set('#cncMainPath, .cnc-letter, .cnc-dim', { drawSVG: '0%' })
+            .set('#cncSpark', { opacity: 1 })
+            .to('#cncMainPath', { drawSVG: '100%', duration: 1.4, ease: 'power2.inOut' }, 0)
+            .to('#cncSpark', {
+              motionPath: { path: '#cncMainPath', align: '#cncMainPath', alignOrigin: [0.5, 0.5] },
+              duration: 1.4, ease: 'power2.inOut'
+            }, 0)
+            .to('.cnc-dim', { drawSVG: '100%', duration: 0.6, ease: 'power2.out' }, 0.3)
+            .to('.cnc-letter', { drawSVG: '100%', duration: 0.55, stagger: 0.08, ease: 'power2.out' }, 0.55)
+            .to('#cncSpark', { opacity: 0, duration: 0.35 });
+          if (window.ScrambleTextPlugin) {
+            cncTl.to('#scram1', { duration: 0.9, scrambleText: { text: 'ЭЛЕКТРОГРАД PRO', chars: '01X#/_', speed: 0.6 } }, 0.2)
+              .to('#scram2', { duration: 0.9, scrambleText: { text: '6 750 мм', chars: '0123456789', speed: 0.6 } }, 0.4)
+              .to('#scram3', { duration: 0.9, scrambleText: { text: 'АКРИЛ · КОМПОЗИТ', chars: 'АБВГДЕЖЗИКЛМНОПРСТ', speed: 0.6 } }, 0.6);
+          }
+        };
+        ScrollTrigger.create({ trigger: '#cnc', start: 'top 76%', once: true, onEnter: playCnc });
+        document.getElementById('replayCnc')?.addEventListener('click', playCnc);
+      }
+
+      // 5. Reviews ribbon: calm auto-glide + Drag with inertia + Side Arrows (independent from page scroll)
+      const reviewTrack = document.getElementById('reviewTrack');
+      const reviewMask = document.getElementById('reviewMask');
+      const revPrev = document.getElementById('revPrev');
+      const revNext = document.getElementById('revNext');
+      if (reviewTrack && reviewMask) {
+        let rx = 0, rHover = false, rDrag = false, startX = 0, lastX = 0, dragVel = 0, nudge = 0;
+
+        reviewMask.addEventListener('pointerenter', () => { rHover = true; });
+        reviewMask.addEventListener('pointerleave', () => { rHover = false; });
+
+        reviewMask.addEventListener('pointerdown', (e) => {
+          rDrag = true;
+          startX = lastX = e.clientX;
+          dragVel = 0;
+          nudge = 0;
+          reviewMask.classList.add('is-dragging');
+          reviewMask.setPointerCapture(e.pointerId);
+        });
+        reviewMask.addEventListener('pointermove', (e) => {
+          if (!rDrag) return;
+          const dx = e.clientX - lastX;
+          lastX = e.clientX;
+          rx += dx;
+          dragVel = dx;
+        });
+        const endDrag = () => {
+          if (!rDrag) return;
+          rDrag = false;
+          reviewMask.classList.remove('is-dragging');
+        };
+        reviewMask.addEventListener('pointerup', endDrag);
+        reviewMask.addEventListener('pointercancel', endDrag);
+
+        const stepCard = (dir) => { nudge += dir * 408; };
+        revPrev?.addEventListener('click', () => stepCard(1));
+        revNext?.addEventListener('click', () => stepCard(-1));
+
+        gsap.ticker.add(() => {
+          if (!rDrag) {
+            if (Math.abs(nudge) > 0.4) {
+              const delta = nudge * 0.14;
+              rx += delta;
+              nudge -= delta;
+            } else {
+              nudge = 0;
+              if (Math.abs(dragVel) > 0.15) {
+                rx += dragVel;
+                dragVel *= 0.92;
+              } else if (!rHover) {
+                rx -= 0.65;
+              }
+            }
+          }
+          const half = reviewTrack.scrollWidth / 2;
+          if (half > 0) {
+            while (rx <= -half) rx += half;
+            while (rx > 0) rx -= half;
+          }
+          gsap.set(reviewTrack, { x: rx });
+        });
+      }
+
+      // 6. Contact cards crisp stagger
+      gsap.from('.c-box', {
+        y: 26,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.07,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.c-grid', start: 'top 86%', once: true }
+      });
+    }
+
+    // Unified proximity LED glow across Hero Form, CNC Blueprint Stage, and Contact Cards
+    if (!reduceMotion) {
+      const glowTargets = [...document.querySelectorAll('[data-led-glow]')];
+      window.addEventListener('pointermove', e => {
+        glowTargets.forEach(el => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--cx', `${(e.clientX - r.left).toFixed(1)}px`);
+          el.style.setProperty('--cy', `${(e.clientY - r.top).toFixed(1)}px`);
+        });
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => {
+        glowTargets.forEach(el => {
+          el.style.setProperty('--cx', '-999px');
+          el.style.setProperty('--cy', '-999px');
+        });
+      });
+    }
+
+    function togSeg(btn) {
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('is-on'));
+      btn.classList.add('is-on');
+    }
+    function openSt(el) {
+      el.parentElement.querySelectorAll('.st').forEach(s => s.classList.remove('is-open'));
+      el.classList.add('is-open');
+    }
+  </script>
+  <script src="mobile-nav.js"></script>
+  <script src="cookie-banner.js"></script>
+</body>
+</html>

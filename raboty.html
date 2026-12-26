@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Наши работы — 158 реальных объектов РПК «Колибри» (Ижевск)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Onest:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --ink: #14161A;
+      --ink-soft: #4B505B;
+      --muted: #7B818E;
+      --line: #E6E7EC;
+      --dark: #16181D;
+      --dark-deep: #13151A;
+      --orange: #EE7012;
+      --orange-h: #D96008;
+      --amber: #F59F37;
+      --f-main: 'Golos Text', sans-serif;
+      --f-num: 'Onest', sans-serif;
+      --f-meta: 'IBM Plex Sans', sans-serif;
+      --f-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--orange); color: #fff; }
+    body {
+      font-family: var(--f-main);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+
+    /* ================= SHARED HEADER ================= */
+    .header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .header.is-scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 8px 28px rgba(20, 22, 26, 0.06);
+    }
+    .header__in {
+      height: 86px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .header.is-scrolled .header__in { height: 70px; }
+    .logo img { height: 46px; width: auto; transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .header.is-scrolled .logo img { height: 38px; }
+    .scroll-prog {
+      position: absolute; left: 0; bottom: -1px; height: 2px; width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--orange));
+    }
+    .nav {
+      display: flex; gap: 44px;
+      font-family: var(--f-meta); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft);
+    }
+    .nav a { transition: color 0.15s; white-space: nowrap; }
+    .nav a:hover, .nav a.is-active { color: var(--orange); }
+
+    .tel-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .tel-link {
+      font-family: var(--f-num); font-size: 18px; font-weight: 700;
+      letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; transition: color 0.15s;
+    }
+    .tel-link:hover { color: var(--orange); }
+    .icons { display: flex; gap: 7px; align-items: center; }
+    .ico {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; transition: transform 0.15s ease;
+    }
+    .ico:hover { transform: translateY(-1.5px); }
+    .ico--vk { background: #0077FF; color: #fff; border-radius: 5px; }
+    .ico svg { width: 12px; height: 12px; display: block; }
+    .ico--max img { width: 20px; height: 20px; border-radius: 5px; }
+
+    /* ================= COMPACT PAGE HERO ================= */
+    .p-hero { padding: 48px 0 36px; border-bottom: 1px solid var(--line); }
+    .crumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--f-mono); font-size: 12px; color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .crumb a:hover { color: var(--orange); }
+    .p-hero__top {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 28px; flex-wrap: wrap;
+    }
+    .p-hero h1 {
+      font-size: clamp(34px, 4.2vw, 54px); font-weight: 800; line-height: 1.03;
+      letter-spacing: -0.03em;
+    }
+    .p-hero h1 span { color: var(--orange); }
+    .p-hero__sub { font-size: 15.5px; color: var(--ink-soft); max-width: 460px; line-height: 1.55; }
+    .p-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .stat-pill {
+      padding: 7px 14px; border-radius: 999px;
+      border: 1px solid rgba(20, 22, 26, 0.14);
+      font-family: var(--f-mono); font-size: 12px; font-weight: 600; color: var(--ink);
+    }
+    .stat-pill b { color: var(--orange); }
+
+    /* ================= PORTFOLIO: VARIANT #4 STICKY SIDEBAR + STYLE #1 SWISS GALLERY MINIMAL ================= */
+    .works-sec { padding: 44px 0 84px; }
+    .works-layout {
+      display: grid; grid-template-columns: 270px 1fr; gap: 40px; align-items: start;
+    }
+
+    /* Desktop sticky sidebar */
+    .side-cats {
+      position: sticky; top: 96px;
+      border-top: 1px solid var(--line);
+    }
+    .side-btn {
+      width: 100%; padding: 13px 10px;
+      border-bottom: 1px solid var(--line);
+      border-left: 3px solid transparent;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      text-align: left; font-size: 14.5px; font-weight: 600; color: var(--ink-soft);
+      transition: color 0.16s, padding-left 0.18s, border-left-color 0.18s;
+    }
+    .side-btn span { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); flex-shrink: 0; }
+    .side-btn:hover { color: var(--ink); padding-left: 15px; }
+    .side-btn.is-on {
+      color: var(--ink); font-weight: 700;
+      border-left-color: var(--orange); padding-left: 15px;
+    }
+    .side-btn.is-on span { color: var(--orange); }
+
+    /* Mobile / Tablet sticky dark dropdown (hidden on desktop > 980px) */
+    .mob-filter {
+      display: none; position: sticky; top: 72px; z-index: 40;
+      margin-bottom: 22px;
+    }
+    .mob-btn {
+      width: 100%; min-height: 52px; padding: 12px 16px;
+      border-radius: 12px;
+      background: #13151A; color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(14, 17, 23, 0.18);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 14.5px; font-weight: 700;
+    }
+    .mob-btn__left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mob-btn__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mob-btn__count {
+      font-family: var(--f-mono); font-size: 11.5px; color: var(--amber);
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(238, 112, 18, 0.16); flex-shrink: 0;
+    }
+    .mob-btn__chev {
+      width: 18px; height: 18px; flex-shrink: 0; color: rgba(255,255,255,0.75);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mob-btn[aria-expanded="true"] .mob-btn__chev { transform: rotate(180deg); color: var(--orange); }
+
+    .mob-drop {
+      position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+      max-height: 60vh; overflow-y: auto; overscroll-behavior: contain;
+      padding: 8px; border-radius: 14px;
+      background: #13151A; color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 48px rgba(14, 17, 23, 0.32);
+      display: none; flex-direction: column; gap: 2px;
+    }
+    .mob-drop.is-open { display: flex; }
+    .mob-opt {
+      width: 100%; min-height: 46px; padding: 11px 14px;
+      border-radius: 9px; text-align: left;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 14.5px; font-weight: 600; color: rgba(255,255,255,0.88);
+      transition: background 0.15s, color 0.15s;
+    }
+    .mob-opt span { font-family: var(--f-mono); font-size: 12px; color: var(--amber); flex-shrink: 0; }
+    .mob-opt:hover { background: rgba(238, 112, 18, 0.18); color: #fff; }
+    .mob-opt.is-on { background: var(--orange); color: #fff; }
+    .mob-opt.is-on span { color: #fff; }
+
+    /* Gallery head & Style #1 cards */
+    .gal-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .gal-head h2 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
+    .gal-head span { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+
+    .gal-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 20px;
+    }
+    .st1-card { display: flex; flex-direction: column; text-align: left; width: 100%; }
+    .st1-media {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+      border-radius: 8px; background: var(--dark-deep);
+    }
+    .st1-media::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 2;
+      background: var(--orange); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .st1-card:hover .st1-media::before { transform: scaleX(1); }
+    .st1-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .st1-card:hover .st1-media img { transform: scale(1.04); }
+    .st1-cap {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 2px 6px; border-bottom: 1px solid var(--line);
+      transition: border-color 0.2s;
+    }
+    .st1-card:hover .st1-cap { border-bottom-color: var(--orange); }
+    .st1-cap strong { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .st1-cap span { color: var(--orange); font-family: var(--f-mono); font-size: 13px; font-weight: 600; }
+
+    .more-wrap { margin-top: 32px; display: flex; justify-content: center; }
+    .btn-more {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 8px;
+      border: 1px solid rgba(20, 22, 26, 0.16); background: var(--white);
+      color: var(--ink); font-size: 14px; font-weight: 700;
+      transition: border-color 0.18s, color 0.18s, background 0.18s;
+    }
+    .btn-more:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ================= FULLSCREEN LIGHTBOX ================= */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(14, 17, 23, 0.94); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; flex-direction: column;
+      gap: 16px; padding: 24px;
+    }
+    .lightbox.is-open { display: flex; }
+    .lb-img {
+      max-width: min(1120px, 92vw); max-height: 76vh;
+      border-radius: 12px; object-fit: contain;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      touch-action: pan-y;
+    }
+    .lb-bar {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center;
+      font-family: var(--f-mono); font-size: 12px; color: rgba(255,255,255,0.82);
+      background: rgba(19, 21, 26, 0.88); padding: 9px 18px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .lb-link { color: var(--amber); font-weight: 600; }
+    .lb-link:hover { text-decoration: underline; }
+    .lb-btn {
+      position: fixed; width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(19,21,26,0.85); color: #fff;
+      display: grid; place-items: center; font-size: 20px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .lb-btn:hover { border-color: var(--orange); background: var(--orange); }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    /* ================= SHARED CONTACTS & FOOTER ================= */
+    .contacts { padding: 0 0 68px; background: var(--white); }
+    .c-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .c-box {
+      --cx: -999px; --cy: -999px;
+      position: relative; padding: 1.5px; border-radius: 13px;
+      background: radial-gradient(300px circle at var(--cx) var(--cy), rgba(245,159,55,0.95), rgba(238,112,18,0.45) 40%, rgba(255,255,255,0.09) 75%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .c-box:hover { transform: translateY(-3px); }
+    .c-box__in {
+      height: 100%; padding: 23px; border-radius: 11.5px;
+      background: radial-gradient(320px circle at var(--cx) var(--cy), rgba(238,112,18,0.28), transparent 65%), #13151A;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .c-box small {
+      font-family: var(--f-meta); font-size: 11px; font-weight: 600;
+      color: #9CA3B0; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .c-box b { font-size: 18px; font-weight: 700; color: #FFFFFF; }
+    .c-box b.num { font-family: var(--f-num); }
+    .c-box__row { display: flex; align-items: center; gap: 11px; }
+    .c-box .ico { width: 26px; height: 26px; }
+    .c-box .ico svg { width: 14px; height: 14px; }
+    .c-box .ico--max img { width: 26px; height: 26px; border-radius: 6px; }
+
+    .footer {
+      background: var(--dark); color: #8F96A3; padding: 24px 0 20px;
+      font-family: var(--f-meta); font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer__in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; }
+    .footer__sub {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; color: #7B818E;
+    }
+    .footer__legal { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .footer a:hover { color: var(--amber); }
+
+    @media (max-width: 1024px) {
+      .nav { display: none; }
+      .header__in { height: 70px; }
+      .logo img { height: 38px; }
+      .works-layout { grid-template-columns: 1fr; gap: 0; }
+      .side-cats { display: none; }
+      .mob-filter { display: block; }
+      .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+      .c-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      .p-hero { padding: 32px 0 28px; }
+      .gal-grid { grid-template-columns: 1fr; gap: 20px; }
+      .c-grid { grid-template-columns: 1fr; }
+      .lb-btn { width: 42px; height: 42px; font-size: 18px; }
+      .lb-prev { left: 10px; }
+      .lb-next { right: 10px; }
+      .footer__in, .footer__sub { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SHARED HEADER -->
+  <header class="header">
+    <div class="container header__in">
+      <a href="index.html" class="logo"><img src="https://kolibri-reklama.ru/img/logo.png" alt="РПК Колибри" /></a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="uslugi.html">Услуги</a>
+        <a href="raboty.html" class="is-active">Наши работы</a>
+        <a href="index.html#cnc">О цехе</a>
+        <a href="kontakty.html">Контакты</a>
+      </nav>
+      <div class="tel-stack">
+        <a href="tel:+79128712225" class="tel-link">+7 (912) 871-22-25</a>
+        <div class="icons">
+          <a href="#" class="ico ico--max" title="MAX" aria-label="MAX"><img src="max-logo.svg" alt="MAX" /></a>
+          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
+        </div>
+      </div>
+      <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <div class="scroll-prog" id="scrollProg"></div>
+  </header>
+
+  <!-- COMPACT HERO -->
+  <section class="p-hero">
+    <div class="container">
+      <div class="crumb"><a href="index.html">Главная</a> <span>/</span> <span>Наши работы</span></div>
+      <div class="p-hero__top">
+        <h1>Наши <span>работы</span></h1>
+        <p class="p-hero__sub">Реальные объекты производства РПК «Колибри» в Ижевске — без AI-рендеров и стоковых фото. Нажмите на любой снимок для просмотра.</p>
+      </div>
+      <div class="p-stats" id="pStats"></div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKS BLOCK (Variant #4 Sticky Sidebar on desktop + Sticky Dark Dropdown on mobile + Style #1 Cards) -->
+  <section class="works-sec" id="works">
+    <div class="container">
+      <!-- Mobile sticky dropdown -->
+      <div class="mob-filter" id="mobFilter">
+        <button type="button" class="mob-btn" id="mobCatBtn" aria-expanded="false" aria-controls="mobCatDrop">
+          <span class="mob-btn__left">
+            <span class="mob-btn__label" id="mobCatLabel">Все работы</span>
+            <span class="mob-btn__count" id="mobCatCount">158</span>
+          </span>
+          <svg class="mob-btn__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="mob-drop" id="mobCatDrop" role="listbox" data-lenis-prevent></div>
+      </div>
+
+      <div class="works-layout">
+        <!-- Desktop sticky vertical sidebar -->
+        <aside class="side-cats" id="sideCats" aria-label="Категории работ"></aside>
+
+        <!-- Gallery column -->
+        <div>
+          <div class="gal-head">
+            <h2 id="galTitle">Все работы</h2>
+            <span id="galMeta"></span>
+          </div>
+          <div class="gal-grid" id="galGrid"></div>
+          <div class="more-wrap">
+            <button type="button" class="btn-more" id="btnMore"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED CONTACTS -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="c-grid">
+        <a href="tel:+79128712225" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Телефон производства</small>
+            <b class="num">+7 (912) 871-22-25</b>
+          </div>
+        </a>
+        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Соцсеть</small>
+            <div class="c-box__row">
+              <span class="ico ico--vk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></span>
+              <b>ВКонтакте ↗</b>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Мессенджер</small>
+            <div class="c-box__row">
+              <span class="ico ico--max"><img src="max-logo.svg" alt="MAX" /></span>
+              <b>MAX</b>
+            </div>
+          </div>
+        </a>
+        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Цех в Ижевске</small>
+            <b>ул. Пойма, 75г ↗</b>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__in">
+        <span>© 2026 РПК «Колибри» · ИП Анисимова Мария Юрьевна</span>
+        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
+      </div>
+      <div class="footer__sub">
+        <span>ОГРНИП 310184109500070 · ИНН 183511414748</span>
+        <span class="footer__legal"><a href="privacy.html">Политика обработки ПДн</a><a href="consent.html">Согласие на обработку ПДн</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр работы">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее фото">←</button>
+    <img class="lb-img" id="lbImg" src="" alt="" />
+    <div class="lb-bar">
+      <span id="lbCat"></span>
+      <span id="lbCount"></span>
+      <a class="lb-link" id="lbLink" href="#">Смотреть услугу →</a>
+    </div>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Следующее фото">→</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hdr = document.querySelector('.header');
+    const prog = document.getElementById('scrollProg');
+    let lenisInstance = null;
+
+    if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      lenisInstance = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+      lenisInstance.on('scroll', ({ scroll, limit }) => {
+        ScrollTrigger.update();
+        hdr.classList.toggle('is-scrolled', scroll > 24);
+        if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
+      });
+      gsap.ticker.add(t => lenisInstance.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      window.addEventListener('scroll', () => {
+        hdr.classList.toggle('is-scrolled', window.scrollY > 24);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (max > 0) prog.style.width = ((window.scrollY / max) * 100).toFixed(2) + '%';
+      }, { passive: true });
+    }
+
+    // Unified LED glow on Contacts cards
+    if (!reduceMotion) {
+      const glowTargets = [...document.querySelectorAll('[data-led-glow]')];
+      window.addEventListener('pointermove', e => {
+        glowTargets.forEach(el => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--cx', `${(e.clientX - r.left).toFixed(1)}px`);
+          el.style.setProperty('--cy', `${(e.clientY - r.top).toFixed(1)}px`);
+        });
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => {
+        glowTargets.forEach(el => {
+          el.style.setProperty('--cx', '-999px');
+          el.style.setProperty('--cy', '-999px');
+        });
+      });
+    }
+
+    // Round-robin mix for "All works" so all 10 categories show up right away
+    const mixAllCategories = (items) => {
+      const byCat = {};
+      items.forEach(it => { (byCat[it.cat] = byCat[it.cat] || []).push(it); });
+      const keys = Object.keys(byCat);
+      const out = [];
+      let round = 0;
+      while (out.length < items.length) {
+        let added = false;
+        for (const k of keys) {
+          if (byCat[k][round]) { out.push(byCat[k][round]); added = true; }
+        }
+        if (!added) break;
+        round++;
+      }
+      return out;
+    };
+
+    // Lightbox with keyboard + touch swipe
+    let lbList = [], lbIdx = 0;
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCat = document.getElementById('lbCat');
+    const lbCount = document.getElementById('lbCount');
+    const lbLink = document.getElementById('lbLink');
+    const renderLb = () => {
+      const it = lbList[lbIdx];
+      if (!it) return;
+      lbImg.src = it.url;
+      lbImg.alt = `${it.catTitle} — фото ${it.num}`;
+      lbCat.textContent = it.catTitle;
+      lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+      lbLink.href = `usluga.html?slug=${it.cat}`;
+    };
+    const openLb = (list, idx) => {
+      lbList = list; lbIdx = idx; renderLb();
+      lb.classList.add('is-open');
+      if (lenisInstance) lenisInstance.stop();
+    };
+    const closeLb = () => {
+      lb.classList.remove('is-open');
+      if (lenisInstance) lenisInstance.start();
+    };
+    const stepLb = (dir) => {
+      if (!lbList.length) return;
+      lbIdx = (lbIdx + dir + lbList.length) % lbList.length;
+      renderLb();
+    };
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', () => stepLb(-1));
+    document.getElementById('lbNext').addEventListener('click', () => stepLb(1));
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+    let touchX = 0;
+    lbImg.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+    lbImg.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - touchX;
+      if (Math.abs(dx) > 45) stepLb(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // Mobile dropdown controls
+    const mobFilter = document.getElementById('mobFilter');
+    const mobBtn = document.getElementById('mobCatBtn');
+    const mobDrop = document.getElementById('mobCatDrop');
+    const mobLabel = document.getElementById('mobCatLabel');
+    const mobCount = document.getElementById('mobCatCount');
+    const setMobOpen = (open) => {
+      mobBtn.setAttribute('aria-expanded', String(open));
+      mobDrop.classList.toggle('is-open', open);
+    };
+    mobBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      setMobOpen(!mobDrop.classList.contains('is-open'));
+    });
+    document.addEventListener('click', e => {
+      if (!mobFilter.contains(e.target)) setMobOpen(false);
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (lb.classList.contains('is-open')) closeLb();
+        else if (mobDrop.classList.contains('is-open')) setMobOpen(false);
+      }
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'ArrowLeft') stepLb(-1);
+      if (e.key === 'ArrowRight') stepLb(1);
+    });
+
+    (async () => {
+      const res = await fetch('works-data.json');
+      const data = await res.json();
+      const { items, categories, total } = data;
+      const mixedAll = mixAllCategories(items);
+      const allCats = [{ id: 'all', title: 'Все работы', count: total }, ...categories];
+
+      document.getElementById('pStats').innerHTML = `
+        <span class="stat-pill"><b>${total}</b> реальных фото</span>
+        <span class="stat-pill"><b>${categories.length}</b> направлений</span>
+        <span class="stat-pill"><b>г. Ижевск</b> · ул. Пойма, 75г</span>`;
+
+      const sideCats = document.getElementById('sideCats');
+      const galTitle = document.getElementById('galTitle');
+      const galMeta = document.getElementById('galMeta');
+      const galGrid = document.getElementById('galGrid');
+      const btnMore = document.getElementById('btnMore');
+
+      const PAGE = 18;
+      let activeCat = 'all';
+      let limit = PAGE;
+
+      const getList = () => activeCat === 'all' ? mixedAll : items.filter(x => x.cat === activeCat);
+
+      const renderGallery = (appendFrom = 0) => {
+        const list = getList();
+        const catObj = allCats.find(c => c.id === activeCat);
+        galTitle.textContent = catObj.title;
+        const shown = Math.min(limit, list.length);
+        galMeta.textContent = `Показано ${shown} из ${list.length}`;
+
+        if (appendFrom === 0) galGrid.innerHTML = '';
+        const newNodes = [];
+        list.slice(appendFrom, shown).forEach((it, relIdx) => {
+          const idx = appendFrom + relIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'st1-card';
+          btn.innerHTML = `
+            <div class="st1-media"><img src="${it.url}" alt="${it.catTitle} — фото ${it.num}" loading="${idx > 5 ? 'lazy' : 'eager'}" /></div>
+            <div class="st1-cap"><strong>${it.catTitle}</strong><span>↗</span></div>`;
+          btn.addEventListener('click', () => openLb(list, idx));
+          galGrid.appendChild(btn);
+          newNodes.push(btn);
+        });
+
+        if (!reduceMotion && window.gsap && newNodes.length) {
+          gsap.fromTo(newNodes, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, stagger: 0.025, ease: 'power2.out' });
+        }
+
+        const left = list.length - shown;
+        if (left > 0) {
+          btnMore.style.display = 'inline-flex';
+          btnMore.textContent = `Показать ещё ${Math.min(PAGE, left)} (осталось ${left})`;
+        } else {
+          btnMore.style.display = 'none';
+        }
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      };
+
+      const selectCategory = (catId, scrollToTop = false) => {
+        activeCat = catId;
+        limit = PAGE;
+        const catObj = allCats.find(c => c.id === catId);
+
+        sideCats.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('is-on', b.dataset.id === catId));
+        mobDrop.querySelectorAll('.mob-opt').forEach(b => b.classList.toggle('is-on', b.dataset.id === catId));
+        mobLabel.textContent = catObj.title;
+        mobCount.textContent = catObj.count;
+        setMobOpen(false);
+
+        renderGallery(0);
+        if (scrollToTop) {
+          if (lenisInstance) lenisInstance.scrollTo('#works', { offset: -72, duration: 0.7 });
+          else document.getElementById('works').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      allCats.forEach(c => {
+        const sb = document.createElement('button');
+        sb.type = 'button'; sb.className = 'side-btn'; sb.dataset.id = c.id;
+        sb.innerHTML = `<strong>${c.title}</strong><span>${c.count}</span>`;
+        sb.addEventListener('click', () => selectCategory(c.id, window.scrollY > 360));
+        sideCats.appendChild(sb);
+
+        const mb = document.createElement('button');
+        mb.type = 'button'; mb.className = 'mob-opt'; mb.dataset.id = c.id; mb.setAttribute('role', 'option');
+        mb.innerHTML = `<strong>${c.title}</strong><span>${c.count}</span>`;
+        mb.addEventListener('click', () => selectCategory(c.id, true));
+        mobDrop.appendChild(mb);
+      });
+
+      btnMore.addEventListener('click', () => {
+        const prev = limit;
+        limit += PAGE;
+        renderGallery(prev);
+      });
+
+      // Smooth anchors for #contacts
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const id = a.getAttribute('href');
+          if (id && id.length > 1 && document.querySelector(id)) {
+            e.preventDefault();
+            if (lenisInstance) lenisInstance.scrollTo(id, { offset: -74, duration: 1.0 });
+            else document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      selectCategory('all', false);
+    })();
+  </script>
+  <script src="mobile-nav.js"></script>
+  <script src="cookie-banner.js"></script>
+</body>
+</html>

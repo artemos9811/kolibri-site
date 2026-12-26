@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Услуги производства — РПК «Колибри» (Ижевск)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Onest:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --ink: #14161A;
+      --ink-soft: #4B505B;
+      --muted: #7B818E;
+      --line: #E6E7EC;
+      --dark: #16181D;
+      --orange: #EE7012;
+      --orange-h: #D96008;
+      --amber: #F59F37;
+      --r: 10px;
+      --f-main: 'Golos Text', sans-serif;
+      --f-num: 'Onest', sans-serif;
+      --f-meta: 'IBM Plex Sans', sans-serif;
+      --f-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--orange); color: #fff; }
+    body {
+      font-family: var(--f-main);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ================= SHARED HEADER ================= */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .header.is-scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 8px 28px rgba(20, 22, 26, 0.06);
+    }
+    .header__in {
+      height: 86px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .header.is-scrolled .header__in { height: 70px; }
+    .logo img { height: 46px; width: auto; transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .header.is-scrolled .logo img { height: 38px; }
+    .scroll-prog {
+      position: absolute; left: 0; bottom: -1px; height: 2px; width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--orange));
+    }
+    .nav {
+      display: flex; gap: 44px;
+      font-family: var(--f-meta); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft);
+    }
+    .nav a { transition: color 0.15s; white-space: nowrap; }
+    .nav a:hover, .nav a.is-active { color: var(--orange); }
+
+    .tel-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .tel-link {
+      font-family: var(--f-num); font-size: 18px; font-weight: 700;
+      letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; transition: color 0.15s;
+    }
+    .tel-link:hover { color: var(--orange); }
+    .icons { display: flex; gap: 7px; align-items: center; }
+    .ico {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; transition: transform 0.15s ease;
+    }
+    .ico:hover { transform: translateY(-1.5px); }
+    .ico--vk { background: #0077FF; color: #fff; border-radius: 5px; }
+    .ico svg { width: 12px; height: 12px; display: block; }
+    .ico--max img { width: 20px; height: 20px; border-radius: 5px; }
+
+    /* ================= PAGE HERO + FILTERS ================= */
+    .u-hero { padding: 48px 0 36px; }
+    .crumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--f-mono); font-size: 12px; color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .crumb a:hover { color: var(--orange); }
+    .u-hero__top {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .u-hero h1 {
+      font-size: clamp(34px, 4.2vw, 54px); font-weight: 800; line-height: 1.03;
+      letter-spacing: -0.03em; max-width: 780px;
+    }
+    .u-hero h1 span { color: var(--orange); }
+    .u-hero__sub {
+      font-size: 15.5px; color: var(--ink-soft); max-width: 420px; line-height: 1.55;
+    }
+    .filters {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      padding-top: 22px; border-top: 1px solid var(--line);
+    }
+    .f-btn {
+      font-family: var(--f-meta); font-size: 13px; font-weight: 600;
+      padding: 10px 18px; border-radius: 999px;
+      border: 1px solid rgba(20, 22, 26, 0.14);
+      background: var(--white); color: var(--ink);
+      transition: all 0.2s;
+    }
+    .f-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .f-btn.is-on { background: var(--dark); border-color: var(--dark); color: #fff; }
+    .f-btn span { font-family: var(--f-mono); font-size: 11px; opacity: 0.65; margin-left: 6px; }
+
+    /* ================= 12 FULL STACKING CARDS (NO DARKENING, NO TOP NUMBERS, UNIFIED LED GLOW) ================= */
+    .services-stack { padding: 16px 0 88px; }
+    .stack-wrap { display: grid; gap: 28px; position: relative; }
+    .stack-outer {
+      --cx: -999px;
+      --cy: -999px;
+      position: sticky; top: 96px;
+      padding: 1.5px; border-radius: 17px;
+      background: radial-gradient(210px circle at var(--cx) var(--cy), rgba(245,159,55,0.95), rgba(238,112,18,0.42) 40%, rgba(255,255,255,0.10) 75%);
+      transform-origin: center top; will-change: transform;
+    }
+    .stack-outer.is-hidden { display: none; }
+    .stack-card {
+      border-radius: 15.5px; overflow: hidden;
+      background: radial-gradient(200px circle at var(--cx) var(--cy), rgba(238,112,18,0.22), transparent 60%), #13151A;
+      color: #fff;
+      display: grid; grid-template-columns: 1.12fr 1fr; height: 416px;
+    }
+    .stack-card__body {
+      padding: 36px 38px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
+    .stack-card h2 {
+      font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.02em; margin-bottom: 12px;
+    }
+    .stack-card p { font-size: 15px; color: rgba(255,255,255,0.78); line-height: 1.55; max-width: 490px; }
+    .stack-pts { display: grid; gap: 7px; margin-top: 16px; font-size: 13.5px; color: rgba(255,255,255,0.88); }
+    .stack-pts div::before { content: "— "; color: var(--orange); font-weight: 800; }
+    .stack-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-orange {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 8px; border: none;
+      background: var(--orange); color: #fff; font-size: 14px; font-weight: 700;
+      box-shadow: 0 8px 20px rgba(238, 112, 18, 0.32);
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-orange:hover { background: var(--orange-h); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 18px; border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent; color: #fff; font-size: 14px; font-weight: 600;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--orange); color: var(--amber); background: rgba(238, 112, 18, 0.08); }
+    .stack-term { font-family: var(--f-mono); font-size: 11.5px; color: rgba(255,255,255,0.58); flex-basis: 100%; }
+    .stack-card__img { position: relative; overflow: hidden; background: #0c0e12; }
+    .stack-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stack-blueprint {
+      width: 100%; height: 100%; min-height: 260px; padding: 30px;
+      background:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px),
+        #0E1117;
+      background-size: 26px 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      font-family: var(--f-mono); font-size: 12px; color: var(--amber);
+    }
+    .stack-blueprint b { font-family: var(--f-main); font-size: 20px; color: #fff; font-weight: 700; }
+
+    /* ================= DARK GRAPHITE QUOTE FORM ================= */
+    .quote-sec { padding: 0 0 76px; }
+    .quote-wrap {
+      --cx: -999px; --cy: -999px;
+      padding: 1.5px; border-radius: 17px;
+      background: radial-gradient(210px circle at var(--cx) var(--cy), rgba(245,159,55,0.95), rgba(238,112,18,0.42) 40%, rgba(255,255,255,0.10) 75%);
+      box-shadow: 0 22px 48px rgba(14, 17, 23, 0.18);
+    }
+    .quote-box {
+      border-radius: 15.5px;
+      background: radial-gradient(200px circle at var(--cx) var(--cy), rgba(238,112,18,0.22), transparent 60%), #13151A;
+      color: #fff; padding: 38px 40px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+    }
+    .quote-box h2 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; line-height: 1.12; margin-bottom: 12px; }
+    .quote-box h2 span { color: var(--orange); }
+    .quote-box p { font-size: 15px; color: rgba(255,255,255,0.74); line-height: 1.55; max-width: 520px; }
+    .quote-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .quote-pill {
+      font-family: var(--f-mono); font-size: 11.5px; color: var(--amber);
+      padding: 6px 12px; border-radius: 8px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
+    }
+    .q-form { display: grid; gap: 11px; }
+    .q-form input {
+      height: 46px; padding: 0 14px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
+      color: #fff; font-size: 14px;
+    }
+    .q-form input:focus { outline: none; border-color: var(--amber); }
+    .q-form input.num { font-family: var(--f-num); font-weight: 600; }
+    .q-form button {
+      height: 48px; border: none; border-radius: 8px;
+      background: var(--orange); color: #fff; font-size: 15px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(238, 112, 18, 0.35); transition: background 0.15s;
+    }
+    .q-form button:hover { background: var(--orange-h); }
+    .q-ok {
+      display: none; padding: 10px 12px; border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86EFAC; font-size: 12px; font-weight: 600;
+    }
+    .form__consent {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 11.5px; line-height: 1.4; color: rgba(255, 255, 255, 0.52);
+      cursor: pointer;
+    }
+    .q-form input[type="checkbox"].form__cb {
+      width: 14px; height: 14px; min-width: 14px; padding: 0; margin-top: 1px;
+      opacity: 0.65; accent-color: var(--orange); border-radius: 3px; cursor: pointer;
+    }
+    .form__consent.is-err { color: #FCA5A5; }
+    .q-form input[type="checkbox"].form__cb.is-err { outline: 1.5px solid #EF4444; opacity: 1; }
+    .form__consent a { color: rgba(255, 255, 255, 0.72); text-decoration: underline; text-underline-offset: 2px; transition: color 0.15s; }
+    .form__consent a:hover { color: var(--amber); }
+
+    /* ================= SHARED CONTACTS & FOOTER ================= */
+    .contacts { padding: 0 0 68px; background: var(--white); }
+    .c-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .c-box {
+      --cx: -999px; --cy: -999px;
+      position: relative; padding: 1.5px; border-radius: 13px;
+      background: radial-gradient(300px circle at var(--cx) var(--cy), rgba(245,159,55,0.95), rgba(238,112,18,0.45) 40%, rgba(255,255,255,0.09) 75%);
+      box-shadow: 0 14px 32px rgba(22, 24, 29, 0.14);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+    }
+    .c-box:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(22, 24, 29, 0.22); }
+    .c-box__in {
+      height: 100%; padding: 23px; border-radius: 11.5px;
+      background: radial-gradient(320px circle at var(--cx) var(--cy), rgba(238,112,18,0.28), transparent 65%), #13151A;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .c-box small {
+      font-family: var(--f-meta); font-size: 11px; font-weight: 600;
+      color: #9CA3B0; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .c-box b { font-size: 18px; font-weight: 700; color: #FFFFFF; }
+    .c-box b.num { font-family: var(--f-num); }
+    .c-box__row { display: flex; align-items: center; gap: 11px; }
+    .c-box .ico { width: 26px; height: 26px; }
+    .c-box .ico svg { width: 14px; height: 14px; }
+    .c-box .ico--max img { width: 26px; height: 26px; border-radius: 6px; }
+
+    .footer {
+      background: var(--dark); color: #8F96A3; padding: 24px 0 20px;
+      font-family: var(--f-meta); font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer__in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; }
+    .footer__sub {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; color: #7B818E;
+    }
+    .footer__legal { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .footer a:hover { color: var(--amber); }
+
+    @media (max-width: 1024px) {
+      .nav { display: none; }
+      .c-grid { grid-template-columns: repeat(2, 1fr); }
+      .stack-card, .quote-box { grid-template-columns: 1fr; }
+      .stack-card { height: auto; }
+      .stack-outer { position: static; }
+    }
+    @media (max-width: 680px) {
+      .container { padding: 0 18px; }
+      .c-grid { grid-template-columns: 1fr; }
+      .stack-card__body { padding: 24px 20px; gap: 16px; }
+      .quote-box { padding: 26px 20px; gap: 24px; }
+      .footer__in, .footer__sub { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SHARED HEADER -->
+  <header class="header">
+    <div class="container header__in">
+      <a href="index.html" class="logo"><img src="https://kolibri-reklama.ru/img/logo.png" alt="РПК Колибри" /></a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="uslugi.html" class="is-active">Услуги</a>
+        <a href="raboty.html">Наши работы</a>
+        <a href="index.html#cnc">О цехе</a>
+        <a href="kontakty.html">Контакты</a>
+      </nav>
+      <div class="tel-stack">
+        <a href="tel:+79128712225" class="tel-link">+7 (912) 871-22-25</a>
+        <div class="icons">
+          <a href="#" class="ico ico--max" title="MAX" aria-label="MAX"><img src="max-logo.svg" alt="MAX" /></a>
+          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
+        </div>
+      </div>
+      <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <div class="scroll-prog" id="scrollProg"></div>
+  </header>
+
+  <!-- PAGE HERO + CATEGORY FILTER BUTTONS -->
+  <section class="u-hero">
+    <div class="container">
+      <div class="crumb"><a href="index.html">Главная</a> <span>/</span> <span>Услуги</span></div>
+      <div class="u-hero__top">
+        <h1>Все <span>12 направлений</span> производства</h1>
+        <p class="u-hero__sub">Собственное производство наружной и интерьерной рекламы в Ижевске на ул. Пойма, 75г. Бесплатный замер, дизайн-макет, изготовление и монтаж.</p>
+      </div>
+      <div class="filters" id="filterBar">
+        <button type="button" class="f-btn is-on" data-cat="all">Все услуги <span>12</span></button>
+        <button type="button" class="f-btn" data-cat="outdoor">Вывески и наружная реклама <span>6</span></button>
+        <button type="button" class="f-btn" data-cat="cnc">ЧПУ, стенды и таблички <span>3</span></button>
+        <button type="button" class="f-btn" data-cat="auto">Авто, баннеры и стенды <span>3</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 12 SERVICES AS FULL STACKING CARDS (NO TOP NUMBERS, NO DARKENING) -->
+  <section class="services-stack" id="servicesStack">
+    <div class="container">
+      <div class="stack-wrap" id="stackWrap">
+
+        <!-- 1: /uslugi/svetovye-bukvy -->
+        <div class="stack-outer" data-cat="outdoor" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Световые буквы</h2>
+                <p>Световые буквы со светодиодной подсветкой работают как реклама круглосуточно. Лицевая или контражурная подсветка — подберём под ваш фасад.</p>
+                <div class="stack-pts">
+                  <div>Лицевая и контражурная подсветка, равномерное свечение без точек</div>
+                  <div>Влагозащищённое исполнение для улицы, низкое энергопотребление</div>
+                  <div>Срок службы LED до 50 000 часов</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Световые буквы">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=svetovye-bukvy" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">Бесплатный замер и смета</span>
+              </div>
+            </div>
+            <div class="stack-card__img"><img src="https://kolibri-reklama.ru/img/works/g/svetovye-bukvy-2-800.webp" alt="Световые буквы" /></div>
+          </article>
+        </div>
+
+        <!-- 2: /uslugi/rezka-gravirovka -->
+        <div class="stack-outer" data-cat="cnc" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Резка и гравировка ЧПУ</h2>
+                <p>Станки с ЧПУ позволяют точно резать и гравировать акрил, дерево, ПВХ и композит. Изготавливаем буквы, декор, таблички, сувениры и POS-материалы.</p>
+                <div class="stack-pts">
+                  <div>Фрезерная резка на станке ЧПУ, лазерная резка и гравировка</div>
+                  <div>Акрил, дерево (фанера 3–10 мм), ПВХ, композит</div>
+                  <div>Высокая точность контура, единичные изделия и серии</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Резка и гравировка ЧПУ">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=rezka-gravirovka" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">Единичные изделия и серии</span>
+              </div>
+            </div>
+            <div class="stack-card__img"><img src="https://kolibri-reklama.ru/img/works/g/rezka-gravirovka-1-800.webp" alt="Резка и гравировка ЧПУ" /></div>
+          </article>
+        </div>
+
+        <!-- 3: /uslugi/brendirovanie-avto -->
+        <div class="stack-outer" data-cat="auto" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Брендирование авто</h2>
+                <p>Превратим автопарк в движущуюся рекламу. Частичная аппликация или полная оклейка с печатью — плёнки премиальных брендов, аккуратный монтаж в тёплом боксе.</p>
+                <div class="stack-pts">
+                  <div>Частичная и полная оклейка, контурная резка логотипов</div>
+                  <div>Печать на самоклеящейся плёнке Oracal, Avery и аналоги</div>
+                  <div>Оклейка круглый год в собственном тёплом боксе</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Брендирование авто">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=brendirovanie-avto" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">Расчёт по марке авто и макету</span>
+              </div>
+            </div>
+            <div class="stack-card__img"><img src="https://kolibri-reklama.ru/img/works/g/brendirovanie-avto-9-800.webp" alt="Брендирование авто" /></div>
+          </article>
+        </div>
+
+        <!-- 4: /uslugi/vyveski -->
+        <div class="stack-outer" data-cat="outdoor" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Вывески</h2>
+                <p>Разработаем и изготовим вывеску, которая привлечёт клиентов и согласуется с архитектурным обликом города. Полный цикл: дизайн, производство, согласование, установка.</p>
+                <div class="stack-pts">
+                  <div>Дизайн-макет и визуализация на фото фасада</div>
+                  <div>Лайтбоксы, объёмные и плоские вывески, помощь с согласованием в администрации</div>
+                  <div>Замер, монтаж нашими бригадами, обслуживание и ремонт</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Вывески">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=vyveski" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">В среднем 3 рабочих дня</span>
+              </div>
+            </div>
+            <div class="stack-card__img"><img src="https://kolibri-reklama.ru/img/works/g/vyveski-2-800.webp" alt="Вывески" /></div>
+          </article>
+        </div>
+
+        <!-- 5: /uslugi/obemnye-bukvy -->
+        <div class="stack-outer" data-cat="outdoor" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Объёмные буквы</h2>
+                <p>Объёмные буквы делают вывеску заметной днём и подчёркивают статус компании. Изготавливаем из акрила, ПВХ и композита любой высоты и толщины.</p>
+                <div class="stack-pts">
+                  <div>Высота букв от 3 см до нескольких метров, любые шрифты и фирменные цвета</div>
+                  <div>Материалы: акрил, ПВХ, композит</div>
+                  <div>Монтаж на фасад, ресепшен, входную группу и гарантия на конструкцию</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Объёмные буквы">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=obemnye-bukvy" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">В среднем 3 рабочих дня</span>
+              </div>
+            </div>
+            <div class="stack-card__img"><img src="https://kolibri-reklama.ru/img/works/g/obemnye-bukvy-4-800.webp" alt="Объёмные буквы" /></div>
+          </article>
+        </div>
+
+        <!-- 6: /uslugi/svetovye-koroba -->
+        <div class="stack-outer" data-cat="outdoor" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Световые короба</h2>
+                <p>Световой короб (лайтбокс) — классическое и недорогое решение для яркой вывески. Изготавливаем односторонние и двусторонние короба, в том числе нестандартных форм.</p>
+                <div class="stack-pts">
+                  <div>Односторонние и двусторонние, прямоугольные и фигурные формы</div>
+                  <div>Лицо из баннера, акрила или композита</div>
+                  <div>Равномерная LED-подсветка и быстрая замена изображения</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Световые короба">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=svetovye-koroba" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">Бесплатный замер и смета</span>
+              </div>
+            </div>
+            <div class="stack-card__img">
+              <div class="stack-blueprint">
+                <span>[ ЖДЁМ РЕАЛЬНОЕ ФОТО ОТ ЦЕХА ]</span>
+                <b>Световые короба</b>
+                <span>БАННЕР · АКРИЛ · КОМПОЗИТ · LED</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 7: /uslugi/vitriny -->
+        <div class="stack-outer" data-cat="outdoor" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Оформление витрин</h2>
+                <p>Оформим витрины так, чтобы они продавали: аппликация из плёнки, постеры, сезонное и акционное оформление, матировка стекла.</p>
+                <div class="stack-pts">
+                  <div>Аппликация и полноцветная печать, постеры и ценовые наклейки</div>
+                  <div>Сезонное и акционное оформление, матировка стекла</div>
+                  <div>Демонтаж старого оформления</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Оформление витрин">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=vitriny" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">Бесплатный замер и расчёт</span>
+              </div>
+            </div>
+            <div class="stack-card__img"><img src="https://kolibri-reklama.ru/img/works/g/vitriny-3-800.webp" alt="Оформление витрин" /></div>
+          </article>
+        </div>
+
+        <!-- 8: /uslugi/metallokonstrukcii -->
+        <div class="stack-outer" data-cat="outdoor" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Металлоконструкции</h2>
+                <p>Свариваем надёжные металлоконструкции для вывесок, стел, флагштоков и входных групп. Расчёт нагрузок, грунтовка и порошковая окраска.</p>
+                <div class="stack-pts">
+                  <div>Каркасы для вывесок и коробов, рекламные стелы и пилоны</div>
+                  <div>Опоры, кронштейны, фермы, антикоррозийная обработка</div>
+                  <div>Монтаж с подъёмной техникой</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Металлоконструкции">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=metallokonstrukcii" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">Расчёт нагрузок и смета</span>
+              </div>
+            </div>
+            <div class="stack-card__img"><img src="https://kolibri-reklama.ru/img/works/g/obemnye-bukvy-6-800.webp" alt="Металлоконструкции" /></div>
+          </article>
+        </div>
+
+        <!-- 9: /uslugi/stendy -->
+        <div class="stack-outer" data-cat="cnc" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Стенды и таблички</h2>
+                <p>Изготавливаем информационные стенды для офисов, школ, медучреждений, а также таблички на двери и режимные таблички.</p>
+                <div class="stack-pts">
+                  <div>Информационные и пожарные стенды, карманы для документов А4/А5</div>
+                  <div>Таблички на кабинеты и режим работы</div>
+                  <div>Аппликация и полноцветная печать</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Стенды и таблички">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=stendy" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">Расчёт по размерам и макету</span>
+              </div>
+            </div>
+            <div class="stack-card__img"><img src="https://kolibri-reklama.ru/img/works/g/vyveski-5-800.webp" alt="Стенды и таблички" /></div>
+          </article>
+        </div>
+
+        <!-- 10: /uslugi/adresnye-tablichki -->
+        <div class="stack-outer" data-cat="cnc" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Адресные таблички</h2>
+                <p>Изготавливаем адресные таблички (домовые знаки) с номером дома и названием улицы — для частных домов, коттеджей, многоквартирных домов и организаций Ижевска.</p>
+                <div class="stack-pts">
+                  <div>Номер дома, улица, литера — любой состав; композит, ПВХ, акрил</div>
+                  <div>Классические и дизайнерские формы, стойкая к выгоранию печать и плёнка</div>
+                  <div>Вариант со светоотражающей плёнкой, крепёж в комплекте, монтаж по желанию</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Адресные таблички">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=adresnye-tablichki" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">Крепёж в комплекте</span>
+              </div>
+            </div>
+            <div class="stack-card__img">
+              <div class="stack-blueprint">
+                <span>[ ЖДЁМ РЕАЛЬНОЕ ФОТО ОТ ЦЕХА ]</span>
+                <b>Адресные таблички</b>
+                <span>КОМПОЗИТ · ПВХ · АКРИЛ</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 11: /uslugi/bannery -->
+        <div class="stack-outer" data-cat="auto" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Баннеры</h2>
+                <p>Печатаем баннеры на ПВХ-ткани с насыщенными цветами. Любой размер, изготовление каркасов и монтаж.</p>
+                <div class="stack-pts">
+                  <div>Печать до 1440 dpi, яркие цвета</div>
+                  <div>Люверсы, карманы, усиление краёв</div>
+                  <div>Срочная печать при готовом макете за 1 рабочий день</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Баннеры">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=bannery" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">Срочная печать за 1 день</span>
+              </div>
+            </div>
+            <div class="stack-card__img"><img src="https://kolibri-reklama.ru/img/works/g/polotna-9-800.webp" alt="Баннеры" /></div>
+          </article>
+        </div>
+
+        <!-- 12: /uslugi/roll-apy -->
+        <div class="stack-outer" data-cat="auto" data-led-glow>
+          <article class="stack-card">
+            <div class="stack-card__body">
+              <div>
+                <h2>Ролл-апы и стойки</h2>
+                <p>Лёгкие мобильные конструкции для выставок, презентаций и точек продаж. Печать полотна, удобный кейс для переноски, сборка за минуту.</p>
+                <div class="stack-pts">
+                  <div>Roll-up 80×200, 100×200 и др., X- и L-баннеры</div>
+                  <div>Press-wall и фотозоны</div>
+                  <div>Яркая печать полотна, сумка-чехол в комплекте</div>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <a href="#quote" class="btn-orange" data-service="Ролл-апы и стойки">Рассчитать стоимость →</a>
+                <a href="usluga.html?slug=roll-apy" class="btn-ghost">Подробнее</a>
+                <span class="stack-term">Сборка за минуту</span>
+              </div>
+            </div>
+            <div class="stack-card__img"><img src="https://kolibri-reklama.ru/img/works/g/obemnye-bukvy-7-800.webp" alt="Ролл-апы и стойки" /></div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK QUOTE FORM -->
+  <section class="quote-sec" id="quote">
+    <div class="container">
+      <div class="quote-wrap" data-led-glow>
+        <div class="quote-box">
+          <div>
+            <h2>Расчёт стоимости и <span>бесплатный замер</span></h2>
+            <p>Опишите задачу или напишите размеры — рассчитаем стоимость, сделаем бесплатный замер и цветопробу. Отвечаем в течение рабочего дня.</p>
+            <div class="quote-pills">
+              <span class="quote-pill">● Бесплатный замер и цветопроба</span>
+              <span class="quote-pill">● Визуализация на фото фасада</span>
+            </div>
+          </div>
+          <form class="q-form" onsubmit="event.preventDefault(); const cb=this.querySelector('.form__cb'), lbl=this.querySelector('.form__consent'), ok=document.getElementById('qOk'); if(!cb.checked){ cb.classList.add('is-err'); lbl.classList.add('is-err'); ok.style.display='none'; cb.focus(); return; } cb.classList.remove('is-err'); lbl.classList.remove('is-err'); ok.style.display='block';">
+            <input id="quoteTask" type="text" placeholder="Услуга и примерные размеры" required />
+            <input class="num" type="tel" placeholder="+7 (___) ___-__-__" required />
+            <label class="form__consent"><input type="checkbox" class="form__cb" onchange="if(this.checked){this.classList.remove('is-err');this.parentElement.classList.remove('is-err');}" /><span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие</a> на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+            <button type="submit">Получить расчёт</button>
+            <div id="qOk" class="q-ok">Заявка принята! Менеджер свяжется с вами в рабочий день.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED CONTACTS (Unified LED Glow) -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="c-grid">
+        <a href="tel:+79128712225" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Телефон производства</small>
+            <b class="num">+7 (912) 871-22-25</b>
+          </div>
+        </a>
+        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Соцсеть</small>
+            <div class="c-box__row">
+              <span class="ico ico--vk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></span>
+              <b>ВКонтакте ↗</b>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Мессенджер</small>
+            <div class="c-box__row">
+              <span class="ico ico--max"><img src="max-logo.svg" alt="MAX" /></span>
+              <b>MAX</b>
+            </div>
+          </div>
+        </a>
+        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Цех в Ижевске</small>
+            <b>ул. Пойма, 75г ↗</b>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__in">
+        <span>© 2026 РПК «Колибри» · ИП Анисимова Мария Юрьевна</span>
+        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
+      </div>
+      <div class="footer__sub">
+        <span>ОГРНИП 310184109500070 · ИНН 183511414748</span>
+        <span class="footer__legal"><a href="privacy.html">Политика обработки ПДн</a><a href="consent.html">Согласие на обработку ПДн</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hdr = document.querySelector('.header');
+    const prog = document.getElementById('scrollProg');
+    let stackTweens = [];
+
+    const buildStackMotion = () => {
+      stackTweens.forEach(t => { t.scrollTrigger?.kill(); t.kill(); });
+      stackTweens = [];
+      const visible = [...document.querySelectorAll('.stack-outer:not(.is-hidden)')];
+      if (window.gsap) visible.forEach(el => gsap.set(el, { scale: 1 }));
+      if (reduceMotion || window.innerWidth <= 1024 || !window.gsap || !window.ScrollTrigger) {
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+        return;
+      }
+      visible.forEach((card, i) => {
+        if (i === visible.length - 1) return;
+        const tw = gsap.to(card, {
+          scale: 0.94,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: visible[i + 1],
+            start: 'top 82%',
+            end: 'top 20%',
+            scrub: true
+          }
+        });
+        stackTweens.push(tw);
+      });
+      ScrollTrigger.refresh();
+    };
+
+    let lenisInstance = null;
+
+    if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      lenisInstance = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+      lenisInstance.on('scroll', ({ scroll, limit }) => {
+        ScrollTrigger.update();
+        hdr.classList.toggle('is-scrolled', scroll > 24);
+        if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
+      });
+      gsap.ticker.add(t => lenisInstance.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+
+      buildStackMotion();
+
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const id = a.getAttribute('href');
+          if (id && id.length > 1 && document.querySelector(id)) {
+            e.preventDefault();
+            lenisInstance.scrollTo(id, { offset: -74, duration: 1.1 });
+          }
+        });
+      });
+    }
+
+    // Auto-fill selected service into #quote form on button click
+    const quoteTask = document.getElementById('quoteTask');
+    document.querySelectorAll('[data-service]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (!quoteTask) return;
+        e.preventDefault();
+        const val = `${btn.dataset.service} — `;
+        quoteTask.value = val;
+        const focusTask = () => {
+          quoteTask.focus({ preventScroll: true });
+          quoteTask.setSelectionRange(val.length, val.length);
+        };
+        if (lenisInstance) {
+          lenisInstance.scrollTo('#quote', { offset: -74, duration: 1.0, onComplete: focusTask });
+        } else {
+          document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(focusTask, 400);
+        }
+      });
+    });
+
+    // Unified proximity LED glow across all 12 Cards, Quote Box, and Contact Cards
+    if (!reduceMotion) {
+      const glowTargets = [...document.querySelectorAll('[data-led-glow]')];
+      window.addEventListener('pointermove', e => {
+        glowTargets.forEach(el => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--cx', `${(e.clientX - r.left).toFixed(1)}px`);
+          el.style.setProperty('--cy', `${(e.clientY - r.top).toFixed(1)}px`);
+        });
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => {
+        glowTargets.forEach(el => {
+          el.style.setProperty('--cx', '-999px');
+          el.style.setProperty('--cy', '-999px');
+        });
+      });
+    }
+
+    // Category filter buttons
+    const fBtns = [...document.querySelectorAll('.f-btn')];
+    const allCards = [...document.querySelectorAll('.stack-outer')];
+    fBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        fBtns.forEach(b => b.classList.remove('is-on'));
+        btn.classList.add('is-on');
+        const cat = btn.dataset.cat;
+        allCards.forEach(c => {
+          const show = cat === 'all' || c.dataset.cat === cat;
+          c.classList.toggle('is-hidden', !show);
+        });
+        buildStackMotion();
+      });
+    });
+
+    let lastDesktop = window.innerWidth > 1024;
+    window.addEventListener('resize', () => {
+      const nowDesktop = window.innerWidth > 1024;
+      if (nowDesktop !== lastDesktop) {
+        lastDesktop = nowDesktop;
+        buildStackMotion();
+      }
+    }, { passive: true });
+  </script>
+  <script src="mobile-nav.js"></script>
+  <script src="cookie-banner.js"></script>
+</body>
+</html>

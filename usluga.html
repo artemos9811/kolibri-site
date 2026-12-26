@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Услуга — РПК «Колибри» (Ижевск)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Onest:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --ink: #14161A;
+      --ink-soft: #4B505B;
+      --muted: #7B818E;
+      --line: #E6E7EC;
+      --dark: #16181D;
+      --orange: #EE7012;
+      --orange-h: #D96008;
+      --amber: #F59F37;
+      --r: 10px;
+      --f-main: 'Golos Text', sans-serif;
+      --f-num: 'Onest', sans-serif;
+      --f-meta: 'IBM Plex Sans', sans-serif;
+      --f-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--orange); color: #fff; }
+    body {
+      font-family: var(--f-main);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ================= SHARED HEADER ================= */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .header.is-scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 8px 28px rgba(20, 22, 26, 0.06);
+    }
+    .header__in {
+      height: 86px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .header.is-scrolled .header__in { height: 70px; }
+    .logo img { height: 46px; width: auto; transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .header.is-scrolled .logo img { height: 38px; }
+    .scroll-prog {
+      position: absolute; left: 0; bottom: -1px; height: 2px; width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--orange));
+    }
+    .nav {
+      display: flex; gap: 44px;
+      font-family: var(--f-meta); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft);
+    }
+    .nav a { transition: color 0.15s; white-space: nowrap; }
+    .nav a:hover, .nav a.is-active { color: var(--orange); }
+
+    .tel-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .tel-link {
+      font-family: var(--f-num); font-size: 18px; font-weight: 700;
+      letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; transition: color 0.15s;
+    }
+    .tel-link:hover { color: var(--orange); }
+    .icons { display: flex; gap: 7px; align-items: center; }
+    .ico {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; transition: transform 0.15s ease;
+    }
+    .ico:hover { transform: translateY(-1.5px); }
+    .ico--vk { background: #0077FF; color: #fff; border-radius: 5px; }
+    .ico svg { width: 12px; height: 12px; display: block; }
+    .ico--max img { width: 20px; height: 20px; border-radius: 5px; }
+
+    /* ================= SHARED SECTION HEAD ================= */
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+      margin-bottom: 26px; flex-wrap: wrap;
+    }
+    .sec-h2 {
+      font-size: clamp(26px, 3vw, 38px); font-weight: 800;
+      letter-spacing: -0.025em; line-height: 1.08;
+    }
+    .sec-note { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+
+    /* ================= 1. SERVICE HERO ================= */
+    .s-hero { padding: 48px 0 64px; }
+    .crumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--f-mono); font-size: 12px; color: var(--muted);
+      margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .crumb a:hover { color: var(--orange); }
+    .s-hero__grid {
+      display: grid; grid-template-columns: 1.08fr 1fr; gap: 48px; align-items: center;
+    }
+    .s-hero h1 {
+      font-size: clamp(34px, 4.2vw, 54px); font-weight: 800; line-height: 1.03;
+      letter-spacing: -0.03em; margin-bottom: 18px;
+    }
+    .s-hero__lead {
+      font-size: 17px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 24px; max-width: 560px;
+    }
+    .s-bullets { display: grid; gap: 10px; margin-bottom: 30px; font-size: 15px; color: var(--ink); }
+    .s-bullets div::before { content: "— "; color: var(--orange); font-weight: 800; }
+    .s-hero__actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .btn-orange {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 8px; border: none;
+      background: var(--orange); color: #fff; font-size: 14.5px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(238, 112, 18, 0.32);
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-orange:hover { background: var(--orange-h); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 8px;
+      border: 1px solid rgba(20, 22, 26, 0.16);
+      background: var(--white); color: var(--ink); font-size: 14px; font-weight: 600;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+    .s-hero__media {
+      border-radius: 16px; overflow: hidden; background: #13151A;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--line);
+    }
+    .s-hero__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .blueprint-box {
+      width: 100%; height: 100%; min-height: 280px; padding: 32px;
+      background:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px),
+        #0E1117;
+      background-size: 26px 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      font-family: var(--f-mono); font-size: 12px; color: var(--amber);
+    }
+    .blueprint-box b { font-family: var(--f-main); font-size: 24px; color: #fff; font-weight: 700; line-height: 1.2; }
+    .blueprint-box small { color: rgba(255,255,255,0.62); font-size: 12px; font-family: var(--f-main); line-height: 1.45; }
+
+    /* ================= 2. GALLERY + LIGHTBOX ================= */
+    .gallery-sec { padding: 12px 0 80px; }
+    .gal-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .gal-item {
+      border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+      background: #13151A; aspect-ratio: 4 / 3; padding: 0;
+      transition: border-color 0.2s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gal-item:hover { border-color: var(--orange); transform: translateY(-3px); }
+    .gal-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gal-item:hover img { transform: scale(1.04); }
+    .gal-placeholder {
+      border-radius: 16px; overflow: hidden; min-height: 240px;
+    }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(14, 17, 23, 0.92); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 32px;
+    }
+    .lightbox.is-open { display: flex; }
+    .lb-img {
+      max-width: min(1100px, 90vw); max-height: 82vh;
+      border-radius: 12px; object-fit: contain;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .lb-btn {
+      position: fixed; width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(19,21,26,0.85); color: #fff;
+      display: grid; place-items: center; font-size: 20px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .lb-btn:hover { border-color: var(--orange); background: var(--orange); }
+    .lb-close { top: 24px; right: 24px; }
+    .lb-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 24px; top: 50%; transform: translateY(-50%); }
+    .lb-count {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      font-family: var(--f-mono); font-size: 12px; color: rgba(255,255,255,0.75);
+      background: rgba(19,21,26,0.75); padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* ================= 3. FAQ (REAL QUESTIONS & ANSWERS) ================= */
+    .faq-sec { padding: 0 0 80px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary {
+      list-style: none; cursor: pointer; padding: 20px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      font-size: 16.5px; font-weight: 700; color: var(--ink);
+      transition: color 0.15s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover, .faq-item[open] summary { color: var(--orange); }
+    .faq-item summary::after {
+      content: "+"; font-family: var(--f-num); font-size: 24px; font-weight: 600;
+      color: var(--orange); flex-shrink: 0; transition: transform 0.2s;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item__a { padding: 0 0 20px; font-size: 15px; color: var(--ink-soft); line-height: 1.65; max-width: 820px; }
+
+    /* ================= 4. RELATED SERVICES (Variant #6: Drag + Side Arrows Slider, All 11) ================= */
+    .rel-sec { padding: 0 0 80px; }
+    .rel-shell { position: relative; }
+    .rel-mask {
+      overflow: hidden; cursor: grab; user-select: none; touch-action: pan-y;
+      padding: 6px 0 10px;
+    }
+    .rel-mask.is-dragging { cursor: grabbing; }
+    .rel-track { display: flex; gap: 16px; width: max-content; will-change: transform; }
+    .rel-card {
+      width: min(290px, calc(100vw - 56px)); flex-shrink: 0; border-radius: 12px; overflow: hidden;
+      background: var(--white); border: 1px solid rgba(20, 22, 26, 0.12);
+      display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .rel-card:hover { border-color: var(--orange); transform: translateY(-2px); }
+    .rel-img { aspect-ratio: 16 / 10; overflow: hidden; background: #13151A; }
+    .rel-img img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+    .rel-bp {
+      width: 100%; height: 100%; padding: 16px;
+      background:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px),
+        #0E1117;
+      background-size: 20px 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      font-family: var(--f-mono); font-size: 10.5px; color: var(--amber);
+    }
+    .rel-bp b { font-family: var(--f-main); font-size: 15px; color: #fff; font-weight: 700; }
+    .rel-body { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .rel-body strong { font-size: 15.5px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+    .rel-body span { color: var(--orange); font-weight: 800; font-size: 16px; flex-shrink: 0; }
+    .rel-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.95);
+      color: var(--ink); display: grid; place-items: center;
+      box-shadow: 0 8px 24px rgba(20, 22, 26, 0.12);
+      transition: background 0.18s, border-color 0.18s, color 0.18s, opacity 0.18s;
+    }
+    .rel-arrow:hover:not(.is-disabled) { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .rel-arrow.is-disabled { opacity: 0.35; pointer-events: none; }
+    .rel-arrow--prev { left: -14px; }
+    .rel-arrow--next { right: -14px; }
+    .rel-arrow svg { width: 18px; height: 18px; display: block; }
+
+    /* ================= SHARED CONTACTS & FOOTER ================= */
+    .contacts { padding: 0 0 68px; background: var(--white); }
+    .c-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .c-box {
+      --cx: -999px; --cy: -999px;
+      position: relative; padding: 1.5px; border-radius: 13px;
+      background: radial-gradient(300px circle at var(--cx) var(--cy), rgba(245,159,55,0.95), rgba(238,112,18,0.45) 40%, rgba(255,255,255,0.09) 75%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .c-box:hover { transform: translateY(-3px); }
+    .c-box__in {
+      height: 100%; padding: 23px; border-radius: 11.5px;
+      background: radial-gradient(320px circle at var(--cx) var(--cy), rgba(238,112,18,0.28), transparent 65%), #13151A;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .c-box small {
+      font-family: var(--f-meta); font-size: 11px; font-weight: 600;
+      color: #9CA3B0; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .c-box b { font-size: 18px; font-weight: 700; color: #FFFFFF; }
+    .c-box b.num { font-family: var(--f-num); }
+    .c-box__row { display: flex; align-items: center; gap: 11px; }
+    .c-box .ico { width: 26px; height: 26px; }
+    .c-box .ico svg { width: 14px; height: 14px; }
+    .c-box .ico--max img { width: 26px; height: 26px; border-radius: 6px; }
+
+    .footer {
+      background: var(--dark); color: #8F96A3; padding: 24px 0 20px;
+      font-family: var(--f-meta); font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer__in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; }
+    .footer__sub {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; color: #7B818E;
+    }
+    .footer__legal { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .footer a:hover { color: var(--amber); }
+
+    @media (max-width: 1024px) {
+      .nav { display: none; }
+      .s-hero__grid { grid-template-columns: 1fr; }
+      .gal-grid { grid-template-columns: repeat(2, 1fr); }
+      .c-grid { grid-template-columns: repeat(2, 1fr); }
+      .rel-arrow--prev { left: 8px; }
+      .rel-arrow--next { right: 8px; }
+    }
+    @media (max-width: 680px) {
+      .container { padding: 0 18px; }
+      .s-hero { padding: 32px 0 44px; }
+      .gal-grid, .c-grid { grid-template-columns: 1fr; }
+      .rel-arrow { width: 36px; height: 36px; }
+      .rel-arrow--prev { left: 6px; }
+      .rel-arrow--next { right: 6px; }
+      .lb-btn { width: 40px; height: 40px; font-size: 18px; }
+      .lb-prev { left: 10px; }
+      .lb-next { right: 10px; }
+      .footer__in, .footer__sub { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SHARED HEADER -->
+  <header class="header">
+    <div class="container header__in">
+      <a href="index.html" class="logo"><img src="https://kolibri-reklama.ru/img/logo.png" alt="РПК Колибри" /></a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="uslugi.html" class="is-active">Услуги</a>
+        <a href="raboty.html">Наши работы</a>
+        <a href="index.html#cnc">О цехе</a>
+        <a href="kontakty.html">Контакты</a>
+      </nav>
+      <div class="tel-stack">
+        <a href="tel:+79128712225" class="tel-link">+7 (912) 871-22-25</a>
+        <div class="icons">
+          <a href="#" class="ico ico--max" title="MAX" aria-label="MAX"><img src="max-logo.svg" alt="MAX" /></a>
+          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
+        </div>
+      </div>
+      <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <div class="scroll-prog" id="scrollProg"></div>
+  </header>
+
+  <main id="app">
+    <section class="s-hero">
+      <div class="container">
+        <div class="crumb"><a href="index.html">Главная</a> <span>/</span> <a href="uslugi.html">Услуги</a> <span>/</span> <span id="crumbTitle">Загрузка…</span></div>
+        <div class="s-hero__grid">
+          <div>
+            <h1 id="srvTitle">…</h1>
+            <p class="s-hero__lead" id="srvLead"></p>
+            <div class="s-bullets" id="srvBullets"></div>
+            <div class="s-hero__actions">
+              <a href="#contacts" class="btn-orange" id="heroQuoteBtn">Рассчитать стоимость →</a>
+              <a href="uslugi.html" class="btn-outline">← Все 12 услуг</a>
+            </div>
+          </div>
+          <div class="s-hero__media" id="srvHeroMedia"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-sec" id="gallery">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-h2">Примеры наших работ</h2>
+          <span class="sec-note" id="galCount"></span>
+        </div>
+        <div id="galContainer"></div>
+      </div>
+    </section>
+
+    <section class="faq-sec" id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-h2">Вопросы и ответы</h2>
+          <span class="sec-note">Реальная информация по направлению</span>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="rel-sec" id="related">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-h2">Другие услуги</h2>
+          <a href="uslugi.html" class="sec-note" style="color:var(--orange);font-weight:600;">Смотреть все 12 →</a>
+        </div>
+        <div class="rel-shell">
+          <button type="button" class="rel-arrow rel-arrow--prev is-disabled" id="relPrev" aria-label="Предыдущие услуги">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="rel-mask" id="relMask">
+            <div class="rel-track" id="relTrack"></div>
+          </div>
+          <button type="button" class="rel-arrow rel-arrow--next" id="relNext" aria-label="Следующие услуги">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED CONTACTS -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="c-grid">
+        <a href="tel:+79128712225" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Телефон производства</small>
+            <b class="num">+7 (912) 871-22-25</b>
+          </div>
+        </a>
+        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Соцсеть</small>
+            <div class="c-box__row">
+              <span class="ico ico--vk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></span>
+              <b>ВКонтакте ↗</b>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Мессенджер</small>
+            <div class="c-box__row">
+              <span class="ico ico--max"><img src="max-logo.svg" alt="MAX" /></span>
+              <b>MAX</b>
+            </div>
+          </div>
+        </a>
+        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" class="c-box" data-led-glow>
+          <div class="c-box__in">
+            <small>Цех в Ижевске</small>
+            <b>ул. Пойма, 75г ↗</b>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__in">
+        <span>© 2026 РПК «Колибри» · ИП Анисимова Мария Юрьевна</span>
+        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
+      </div>
+      <div class="footer__sub">
+        <span>ОГРНИП 310184109500070 · ИНН 183511414748</span>
+        <span class="footer__legal"><a href="privacy.html">Политика обработки ПДн</a><a href="consent.html">Согласие на обработку ПДн</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее фото">←</button>
+    <img class="lb-img" id="lbImg" src="" alt="" />
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Следующее фото">→</button>
+    <div class="lb-count" id="lbCount"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hdr = document.querySelector('.header');
+    const prog = document.getElementById('scrollProg');
+    let lenisInstance = null;
+
+    if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      lenisInstance = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+      lenisInstance.on('scroll', ({ scroll, limit }) => {
+        ScrollTrigger.update();
+        hdr.classList.toggle('is-scrolled', scroll > 24);
+        if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
+      });
+      gsap.ticker.add(t => lenisInstance.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const bindGlow = () => {
+      if (reduceMotion) return;
+      const targets = [...document.querySelectorAll('[data-led-glow]')];
+      window.addEventListener('pointermove', e => {
+        targets.forEach(el => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--cx', `${(e.clientX - r.left).toFixed(1)}px`);
+          el.style.setProperty('--cy', `${(e.clientY - r.top).toFixed(1)}px`);
+        });
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => {
+        targets.forEach(el => {
+          el.style.setProperty('--cx', '-999px');
+          el.style.setProperty('--cy', '-999px');
+        });
+      });
+    };
+
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    };
+
+    const blueprintHTML = (title) => `
+      <div class="blueprint-box">
+        <span>[ ЖДЁМ РЕАЛЬНОЕ ФОТО ОТ ЦЕХА ]</span>
+        <b>${title}</b>
+        <small>На текущем сайте в этом разделе стоят AI-рендеры — поставим реальные фото объектов после получения от производства.</small>
+      </div>`;
+
+    // Lightbox controller
+    let lbImages = [];
+    let lbIdx = 0;
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCount = document.getElementById('lbCount');
+
+    const renderLb = () => {
+      lbImg.src = lbImages[lbIdx];
+      lbImg.alt = document.getElementById('srvTitle').textContent + ' — фото ' + (lbIdx + 1);
+      lbCount.textContent = `${lbIdx + 1} / ${lbImages.length}`;
+    };
+    const openLb = (i) => {
+      lbIdx = i;
+      renderLb();
+      lb.classList.add('is-open');
+      if (lenisInstance) lenisInstance.stop();
+    };
+    const closeLb = () => {
+      lb.classList.remove('is-open');
+      if (lenisInstance) lenisInstance.start();
+    };
+    const stepLb = (dir) => {
+      if (!lbImages.length) return;
+      lbIdx = (lbIdx + dir + lbImages.length) % lbImages.length;
+      renderLb();
+    };
+
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', () => stepLb(-1));
+    document.getElementById('lbNext').addEventListener('click', () => stepLb(1));
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    window.addEventListener('keydown', e => {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') stepLb(-1);
+      if (e.key === 'ArrowRight') stepLb(1);
+    });
+
+    (async () => {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug') || 'svetovye-bukvy';
+
+      const res = await fetch('services-data.json');
+      const all = await res.json();
+      const s = all[slug] || all['svetovye-bukvy'];
+
+      document.title = `${s.title} в Ижевске — РПК «Колибри»`;
+      document.getElementById('crumbTitle').textContent = s.title;
+      document.getElementById('srvTitle').textContent = s.title;
+      document.getElementById('srvLead').textContent = s.lead;
+
+      const bulletsWrap = document.getElementById('srvBullets');
+      s.bullets.forEach(b => bulletsWrap.appendChild(el('div', '', b)));
+
+      // Hero media
+      const heroMedia = document.getElementById('srvHeroMedia');
+      if (s.images.length) {
+        const img = el('img');
+        img.src = s.images[0];
+        img.alt = s.title;
+        heroMedia.appendChild(img);
+      } else {
+        heroMedia.innerHTML = blueprintHTML(s.title);
+      }
+
+      // Gallery
+      const galContainer = document.getElementById('galContainer');
+      const galCount = document.getElementById('galCount');
+      if (s.images.length) {
+        lbImages = s.images;
+        galCount.textContent = `${s.images.length} реальных фото · нажмите для просмотра`;
+        const grid = el('div', 'gal-grid');
+        s.images.forEach((src, i) => {
+          const btn = el('button', 'gal-item');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', `Открыть фото ${i + 1}`);
+          const im = el('img');
+          im.src = src;
+          im.alt = `${s.title} — пример работы ${i + 1}`;
+          im.loading = i > 2 ? 'lazy' : 'eager';
+          btn.appendChild(im);
+          btn.addEventListener('click', () => openLb(i));
+          grid.appendChild(btn);
+        });
+        galContainer.appendChild(grid);
+      } else {
+        galCount.textContent = 'Без AI-рендеров';
+        const wrap = el('div', 'gal-placeholder');
+        wrap.innerHTML = blueprintHTML(s.title);
+        galContainer.appendChild(wrap);
+      }
+
+      // FAQ (real Q&A from kolibri-reklama.ru)
+      const faqList = document.getElementById('faqList');
+      s.faq.forEach((item, idx) => {
+        const det = el('details', 'faq-item');
+        if (idx === 0) det.open = true;
+        det.appendChild(el('summary', '', item.q));
+        det.appendChild(el('div', 'faq-item__a', item.a));
+        faqList.appendChild(det);
+      });
+
+      // Related services: Variant #6 Drag + Side Arrows Slider (all 11 other services)
+      const relTrack = document.getElementById('relTrack');
+      const relMask = document.getElementById('relMask');
+      const relPrev = document.getElementById('relPrev');
+      const relNext = document.getElementById('relNext');
+      const others = Object.values(all).filter(item => item.slug !== s.slug);
+
+      others.forEach(r => {
+        const card = el('a', 'rel-card');
+        card.href = `usluga.html?slug=${r.slug}`;
+        card.draggable = false;
+        const imgBox = el('div', 'rel-img');
+        if (r.images.length) {
+          const im = el('img');
+          im.src = r.images[0];
+          im.alt = r.title;
+          im.loading = 'lazy';
+          imgBox.appendChild(im);
+        } else {
+          imgBox.innerHTML = `<div class="rel-bp"><span>[ ЖДЁМ РЕАЛЬНОЕ ФОТО ]</span><b>${r.title}</b><span>БЕЗ AI-РЕНДЕРОВ</span></div>`;
+        }
+        const body = el('div', 'rel-body');
+        body.appendChild(el('strong', '', r.title));
+        body.appendChild(el('span', '', '→'));
+        card.appendChild(imgBox);
+        card.appendChild(body);
+        relTrack.appendChild(card);
+      });
+
+      let rx = 0, rDrag = false, rMoved = false, rLastX = 0;
+      const getMaxScroll = () => Math.max(0, relTrack.scrollWidth - relMask.clientWidth);
+      const updateArrows = () => {
+        const maxS = getMaxScroll();
+        relPrev.classList.toggle('is-disabled', rx >= -1);
+        relNext.classList.toggle('is-disabled', rx <= -maxS + 1 || maxS === 0);
+      };
+      const setRelX = (val, anim = false) => {
+        const maxS = getMaxScroll();
+        rx = Math.max(-maxS, Math.min(0, val));
+        if (window.gsap) {
+          gsap.to(relTrack, { x: rx, duration: anim ? 0.38 : 0, ease: 'power3.out', overwrite: true });
+        } else {
+          relTrack.style.transform = `translate3d(${rx}px, 0, 0)`;
+        }
+        updateArrows();
+      };
+
+      relMask.addEventListener('pointerdown', e => {
+        rDrag = true; rMoved = false; rLastX = e.clientX;
+        relMask.classList.add('is-dragging');
+        relMask.setPointerCapture(e.pointerId);
+      });
+      relMask.addEventListener('pointermove', e => {
+        if (!rDrag) return;
+        const dx = e.clientX - rLastX;
+        if (Math.abs(dx) > 4) rMoved = true;
+        rLastX = e.clientX;
+        setRelX(rx + dx, false);
+      });
+      const endRelDrag = () => {
+        if (!rDrag) return;
+        rDrag = false;
+        relMask.classList.remove('is-dragging');
+      };
+      relMask.addEventListener('pointerup', endRelDrag);
+      relMask.addEventListener('pointercancel', endRelDrag);
+      relTrack.addEventListener('click', e => {
+        if (rMoved) { e.preventDefault(); rMoved = false; }
+      });
+
+      relPrev.addEventListener('click', () => setRelX(rx + 306, true));
+      relNext.addEventListener('click', () => setRelX(rx - 306, true));
+      window.addEventListener('resize', () => setRelX(rx, false));
+      requestAnimationFrame(updateArrows);
+
+      // Smooth anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const id = a.getAttribute('href');
+          if (id && id.length > 1 && document.querySelector(id)) {
+            e.preventDefault();
+            if (lenisInstance) {
+              lenisInstance.scrollTo(id, { offset: -74, duration: 1.0 });
+            } else {
+              document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+      });
+
+      bindGlow();
+    })();
+  </script>
+  <script src="mobile-nav.js"></script>
+  <script src="cookie-banner.js"></script>
+</body>
+</html>
