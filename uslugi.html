@@ -42,9 +42,10 @@
     :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
     .container {
-      max-width: 1320px;
+      max-width: min(1680px, 92vw);
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 0 clamp(18px, 2.5vw, 40px);
+      width: 100%;
     }
 
     /* ================= SHARED HEADER ================= */
@@ -295,7 +296,7 @@
       .stack-outer { position: static; }
     }
     @media (max-width: 680px) {
-      .container { padding: 0 18px; }
+      .container { max-width: 100%; padding: 0 18px; }
       .contacts { padding: 0 0 44px; }
       .c-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .c-box:first-child, .c-box:last-child { grid-column: 1 / -1; }
@@ -309,6 +310,26 @@
       .stack-card__body { padding: 24px 20px; gap: 16px; }
       .quote-box { padding: 26px 20px; gap: 24px; }
       .footer__in, .footer__sub { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (min-width: 1600px) {
+      .header__in { height: 92px; }
+      .logo img { height: 50px; }
+      .nav { gap: 52px; font-size: 13px; }
+      .tel-link { font-size: 20px; }
+      .stack-card { height: 460px; }
+      .stack-card__body { padding: 44px 48px; }
+      .stack-card h2 { font-size: 38px; }
+      .stack-card p { font-size: 16.5px; max-width: 580px; }
+      .stack-pts { font-size: 15px; }
+      .quote-box { padding: 48px 52px; }
+      .q-form input:not([type="checkbox"]) { height: 50px; font-size: 15px; }
+      .q-form button { height: 52px; font-size: 16px; }
+      .form__consent { font-size: 12.5px; }
+      .c-grid { gap: 20px; }
+      .c-box__in { padding: 28px; gap: 22px; }
+      .c-box small { font-size: 12px; }
+      .c-box b { font-size: 20px; }
+      .footer { font-size: 13px; }
     }
   </style>
 </head>

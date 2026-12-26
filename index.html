@@ -42,9 +42,10 @@
     :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
     .container {
-      max-width: 1320px;
+      max-width: min(1680px, 92vw);
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 0 clamp(18px, 2.5vw, 40px);
+      width: 100%;
     }
 
     /* ================= HEADER (Stage 3 locked + smooth condense on scroll) ================= */
@@ -670,7 +671,7 @@
       .c-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
-      .container { padding: 0 18px; }
+      .container { max-width: 100%; padding: 0 18px; }
       .strips { flex-direction: column; height: auto; }
       .st { min-height: 150px; }
       .st.is-open { min-height: 220px; }
@@ -696,6 +697,29 @@
       .rib-arrow--prev { left: 8px; }
       .rib-arrow--next { right: 8px; }
       .footer__in, .footer__sub { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (min-width: 1600px) {
+      .header__in { height: 92px; }
+      .logo img { height: 50px; }
+      .nav { gap: 52px; font-size: 13px; }
+      .tel-link { font-size: 20px; }
+      .hero { padding: 60px 0 54px; }
+      .hero__grid { grid-template-columns: minmax(0, 1fr) 420px; gap: 60px; }
+      .hero__title { font-size: clamp(48px, 3.6vw, 66px); }
+      .hero__pts { font-size: 17px; gap: 11px; }
+      .form { padding: 26px; gap: 13px; }
+      .form input:not([type="checkbox"]) { height: 50px; font-size: 15px; }
+      .form__btn { height: 52px; font-size: 16px; }
+      .form__consent { font-size: 12.5px; }
+      .strips { height: 470px; }
+      .sec-h2 { font-size: clamp(32px, 2.5vw, 44px); }
+      .rib-card { width: 440px; padding: 28px; }
+      .rib-card p { font-size: 15.5px; }
+      .c-grid { gap: 20px; }
+      .c-box__in { padding: 28px; gap: 22px; }
+      .c-box small { font-size: 12px; }
+      .c-box b { font-size: 20px; }
+      .footer { font-size: 13px; }
     }
   </style>
 </head>

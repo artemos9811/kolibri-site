@@ -25,7 +25,7 @@
     img { display: block; max-width: 100%; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
     :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
-    .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; width: 100%; }
+    .container { max-width: min(1680px, 92vw); margin: 0 auto; padding: 0 clamp(18px, 2.5vw, 40px); width: 100%; }
 
     .header {
       position: sticky; top: 0; z-index: 60;
@@ -70,10 +70,17 @@
 
     @media (max-width: 1024px) { .nav { display: none; } }
     @media (max-width: 640px) {
-      .container { padding: 0 18px; }
+      .container { max-width: 100%; padding: 0 18px; }
       .doc-hero { padding: 32px 0 24px; }
       .doc-body { padding: 28px 0 56px; }
       .footer__in, .footer__sub { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (min-width: 1600px) {
+      .header__in { height: 92px; }
+      .logo img { height: 50px; }
+      .nav { gap: 52px; font-size: 13px; }
+      .tel-link { font-size: 20px; }
+      .footer { font-size: 13px; }
     }
   </style>
 </head>

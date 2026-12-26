@@ -40,7 +40,7 @@
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
     :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
-    .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+    .container { max-width: min(1680px, 92vw); margin: 0 auto; padding: 0 clamp(18px, 2.5vw, 40px); width: 100%; }
 
     /* ================= SHARED HEADER ================= */
     .header {
@@ -322,7 +322,7 @@
       .c-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .container { padding: 0 18px; }
+      .container { max-width: 100%; padding: 0 18px; }
       .p-hero { padding: 32px 0 28px; }
       .gal-grid { grid-template-columns: 1fr; gap: 20px; }
       .contacts { padding: 0 0 44px; }
@@ -339,6 +339,19 @@
       .lb-prev { left: 10px; }
       .lb-next { right: 10px; }
       .footer__in, .footer__sub { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (min-width: 1600px) {
+      .header__in { height: 92px; }
+      .logo img { height: 50px; }
+      .nav { gap: 52px; font-size: 13px; }
+      .tel-link { font-size: 20px; }
+      .works-layout { grid-template-columns: 280px minmax(0, 1fr); gap: 40px; }
+      .gal-grid { gap: 28px 22px; }
+      .c-grid { gap: 20px; }
+      .c-box__in { padding: 28px; gap: 22px; }
+      .c-box small { font-size: 12px; }
+      .c-box b { font-size: 20px; }
+      .footer { font-size: 13px; }
     }
   </style>
 </head>

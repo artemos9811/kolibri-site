@@ -42,7 +42,7 @@
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
     :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
-    .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; width: 100%; }
+    .container { max-width: min(1680px, 92vw); margin: 0 auto; padding: 0 clamp(18px, 2.5vw, 40px); width: 100%; }
 
     /* ================= SHARED HEADER ================= */
     .header {
@@ -184,7 +184,7 @@
       .map-frame, .map-frame iframe { min-height: 320px; }
     }
     @media (max-width: 640px) {
-      .container { padding: 0 18px; }
+      .container { max-width: 100%; padding: 0 18px; }
       .p-hero { padding: 32px 0 28px; }
       .k-sec { padding: 28px 0 56px; }
       .sw-row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 15px 4px; }
@@ -195,6 +195,20 @@
       .map-float { left: 12px; right: 12px; bottom: 12px; }
       .map-float .route-btn { width: 100%; }
       .footer__in, .footer__sub { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (min-width: 1600px) {
+      .header__in { height: 92px; }
+      .logo img { height: 50px; }
+      .nav { gap: 52px; font-size: 13px; }
+      .tel-link { font-size: 20px; }
+      .p-hero h1 { font-size: 52px; }
+      .p-hero__sub { font-size: 16.5px; }
+      .s41-grid { gap: 56px; }
+      .sw-row { padding: 24px 10px; grid-template-columns: 160px 1fr auto; }
+      .sw-row strong { font-size: 20px; }
+      .sw-row small { font-size: 12px; }
+      .map-frame, .map-frame iframe { min-height: 540px; }
+      .footer { font-size: 13px; }
     }
   </style>
 </head>
