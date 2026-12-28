@@ -72,10 +72,22 @@
     .mob-nav__icons .ico--max img { width: 32px; height: 32px; border-radius: 7px; }
     .mob-nav__addr { font-size: 12.5px; color: rgba(255,255,255,0.52); line-height: 1.45; }
     @media (max-width: 1024px) {
+      body { padding-top: 70px; }
+      .header {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+        background: #FFFFFF;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+      }
+      .header.is-hidden { transform: translateY(-105%); box-shadow: none; }
+      .mob-filter { transition: top 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+      body.hdr-hidden .mob-filter { top: 0; }
       .burger { display: inline-flex; }
       .header .tel-stack { margin-left: auto; }
     }
     @media (max-width: 480px) {
+      body { padding-top: 66px; }
       .header .header__in { gap: 10px; height: 66px; }
       .header.is-scrolled .header__in { height: 62px; }
       .header .logo img { height: 32px; }
@@ -139,4 +151,38 @@
   drawer.querySelector('.mob-nav__close').addEventListener('click', () => setOpen(false));
   drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false); });
+
+  // Smart slide-away header on mobile/tablet (fixes Telegram WebView sticky quirks)
+  const hdr = document.querySelector('.header');
+  if (hdr) {
+    let lastY = Math.max(0, window.scrollY);
+    let anchorY = lastY;
+    let hidden = false;
+    const setHidden = (state) => {
+      if (state === hidden) return;
+      hidden = state;
+      hdr.classList.toggle('is-hidden', state);
+      document.body.classList.toggle('hdr-hidden', state);
+    };
+    const syncHeader = () => {
+      const y = Math.max(0, window.scrollY);
+      if (window.innerWidth > 1024 || drawer.classList.contains('is-open') || y < 48) {
+        setHidden(false);
+        anchorY = y;
+      } else {
+        const scrollingDown = y > lastY;
+        const scrollingUp = y < lastY;
+        if (scrollingDown && !hidden) {
+          if (y - anchorY > 14) { setHidden(true); anchorY = y; }
+        } else if (scrollingUp && hidden) {
+          if (anchorY - y > 8) { setHidden(false); anchorY = y; }
+        } else if ((scrollingDown && hidden) || (scrollingUp && !hidden)) {
+          anchorY = y;
+        }
+      }
+      lastY = y;
+    };
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    window.addEventListener('resize', syncHeader, { passive: true });
+  }
 })();

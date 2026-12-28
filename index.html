@@ -33,7 +33,7 @@
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
@@ -1019,25 +1019,27 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/DrawSVGPlugin.min.js"></script>
+  <script src="vendor/MotionPathPlugin.min.js"></script>
+  <script src="vendor/ScrambleTextPlugin.min.js"></script>
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hdr = document.querySelector('.header');
     const prog = document.getElementById('scrollProg');
 
-    if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
+    if (window.gsap) {
       const gsPlugins = [
         window.ScrollTrigger, window.DrawSVGPlugin,
         window.MotionPathPlugin, window.ScrambleTextPlugin
       ].filter(Boolean);
-      gsap.registerPlugin(...gsPlugins);
+      if (gsPlugins.length) gsap.registerPlugin(...gsPlugins);
+    }
 
-      // 1. Silky, lag-free Lenis scroll (no CSS scroll-behavior conflict, GPU-only updates)
+    // 1. Silky, lag-free Lenis scroll (with native fallback)
+    if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
       const lenis = new Lenis({
         lerp: 0.085,
         wheelMultiplier: 1,
@@ -1053,7 +1055,6 @@
       gsap.ticker.add(time => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
 
-      // Smooth anchor links via Lenis
       document.querySelectorAll('a[href^="#"]').forEach(a => {
         a.addEventListener('click', e => {
           const id = a.getAttribute('href');
@@ -1063,7 +1064,18 @@
           }
         });
       });
+    } else {
+      const onNativeScroll = () => {
+        const scroll = window.scrollY;
+        const limit = document.documentElement.scrollHeight - window.innerHeight;
+        hdr.classList.toggle('is-scrolled', scroll > 24);
+        if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
+      };
+      window.addEventListener('scroll', onNativeScroll, { passive: true });
+      onNativeScroll();
+    }
 
+    if (!reduceMotion && window.gsap && window.ScrollTrigger) {
       // 2. Masked Hero entrance
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
       tl.from('.line-mask > span', { yPercent: 115, duration: 0.9, stagger: 0.1 })
@@ -1090,93 +1102,6 @@
         scrollTrigger: { trigger: '.strips', start: 'top 84%', once: true }
       });
 
-      // 4b. Locked CNC DrawSVG + MotionPath + ScrambleText
-      if (window.DrawSVGPlugin && window.MotionPathPlugin) {
-        const playCnc = () => {
-          const cncTl = gsap.timeline();
-          cncTl.set('#cncMainPath, .cnc-letter, .cnc-dim', { drawSVG: '0%' })
-            .set('#cncSpark', { opacity: 1 })
-            .to('#cncMainPath', { drawSVG: '100%', duration: 1.4, ease: 'power2.inOut' }, 0)
-            .to('#cncSpark', {
-              motionPath: { path: '#cncMainPath', align: '#cncMainPath', alignOrigin: [0.5, 0.5] },
-              duration: 1.4, ease: 'power2.inOut'
-            }, 0)
-            .to('.cnc-dim', { drawSVG: '100%', duration: 0.6, ease: 'power2.out' }, 0.3)
-            .to('.cnc-letter', { drawSVG: '100%', duration: 0.55, stagger: 0.08, ease: 'power2.out' }, 0.55)
-            .to('#cncSpark', { opacity: 0, duration: 0.35 });
-          if (window.ScrambleTextPlugin) {
-            cncTl.to('#scram1', { duration: 0.9, scrambleText: { text: 'ЭЛЕКТРОГРАД PRO', chars: '01X#/_', speed: 0.6 } }, 0.2)
-              .to('#scram2', { duration: 0.9, scrambleText: { text: '6 750 мм', chars: '0123456789', speed: 0.6 } }, 0.4)
-              .to('#scram3', { duration: 0.9, scrambleText: { text: 'АКРИЛ · КОМПОЗИТ', chars: 'АБВГДЕЖЗИКЛМНОПРСТ', speed: 0.6 } }, 0.6);
-          }
-        };
-        ScrollTrigger.create({ trigger: '#cnc', start: 'top 76%', once: true, onEnter: playCnc });
-        document.getElementById('replayCnc')?.addEventListener('click', playCnc);
-      }
-
-      // 5. Reviews ribbon: calm auto-glide + Drag with inertia + Side Arrows (independent from page scroll)
-      const reviewTrack = document.getElementById('reviewTrack');
-      const reviewMask = document.getElementById('reviewMask');
-      const revPrev = document.getElementById('revPrev');
-      const revNext = document.getElementById('revNext');
-      if (reviewTrack && reviewMask) {
-        let rx = 0, rHover = false, rDrag = false, startX = 0, lastX = 0, dragVel = 0, nudge = 0;
-
-        reviewMask.addEventListener('pointerenter', () => { rHover = true; });
-        reviewMask.addEventListener('pointerleave', () => { rHover = false; });
-
-        reviewMask.addEventListener('pointerdown', (e) => {
-          rDrag = true;
-          startX = lastX = e.clientX;
-          dragVel = 0;
-          nudge = 0;
-          reviewMask.classList.add('is-dragging');
-          reviewMask.setPointerCapture(e.pointerId);
-        });
-        reviewMask.addEventListener('pointermove', (e) => {
-          if (!rDrag) return;
-          const dx = e.clientX - lastX;
-          lastX = e.clientX;
-          rx += dx;
-          dragVel = dx;
-        });
-        const endDrag = () => {
-          if (!rDrag) return;
-          rDrag = false;
-          reviewMask.classList.remove('is-dragging');
-        };
-        reviewMask.addEventListener('pointerup', endDrag);
-        reviewMask.addEventListener('pointercancel', endDrag);
-
-        const stepCard = (dir) => { nudge += dir * 408; };
-        revPrev?.addEventListener('click', () => stepCard(1));
-        revNext?.addEventListener('click', () => stepCard(-1));
-
-        gsap.ticker.add(() => {
-          if (!rDrag) {
-            if (Math.abs(nudge) > 0.4) {
-              const delta = nudge * 0.14;
-              rx += delta;
-              nudge -= delta;
-            } else {
-              nudge = 0;
-              if (Math.abs(dragVel) > 0.15) {
-                rx += dragVel;
-                dragVel *= 0.92;
-              } else if (!rHover) {
-                rx -= 0.65;
-              }
-            }
-          }
-          const half = reviewTrack.scrollWidth / 2;
-          if (half > 0) {
-            while (rx <= -half) rx += half;
-            while (rx > 0) rx -= half;
-          }
-          gsap.set(reviewTrack, { x: rx });
-        });
-      }
-
       // 6. Contact cards crisp stagger
       gsap.from('.c-box', {
         y: 26,
@@ -1186,6 +1111,134 @@
         ease: 'power3.out',
         scrollTrigger: { trigger: '.c-grid', start: 'top 92%', once: true }
       });
+    }
+
+    // 4b. CNC DrawSVG + MotionPath + ScrambleText (always bound to #replayCnc)
+    const playCnc = () => {
+      if (!window.gsap || !window.DrawSVGPlugin || !window.MotionPathPlugin) return;
+      const cncTl = gsap.timeline();
+      cncTl.set('#cncMainPath, .cnc-letter, .cnc-dim', { drawSVG: '0%' })
+        .set('#cncSpark', { opacity: 1 })
+        .to('#cncMainPath', { drawSVG: '100%', duration: 1.4, ease: 'power2.inOut' }, 0)
+        .to('#cncSpark', {
+          motionPath: { path: '#cncMainPath', align: '#cncMainPath', alignOrigin: [0.5, 0.5] },
+          duration: 1.4, ease: 'power2.inOut'
+        }, 0)
+        .to('.cnc-dim', { drawSVG: '100%', duration: 0.6, ease: 'power2.out' }, 0.3)
+        .to('.cnc-letter', { drawSVG: '100%', duration: 0.55, stagger: 0.08, ease: 'power2.out' }, 0.55)
+        .to('#cncSpark', { opacity: 0, duration: 0.35 });
+      if (window.ScrambleTextPlugin) {
+        cncTl.to('#scram1', { duration: 0.9, scrambleText: { text: 'ЭЛЕКТРОГРАД PRO', chars: '01X#/_', speed: 0.6 } }, 0.2)
+          .to('#scram2', { duration: 0.9, scrambleText: { text: '6 750 мм', chars: '0123456789', speed: 0.6 } }, 0.4)
+          .to('#scram3', { duration: 0.9, scrambleText: { text: 'АКРИЛ · КОМПОЗИТ', chars: 'АБВГДЕЖЗИКЛМНОПРСТ', speed: 0.6 } }, 0.6);
+      }
+    };
+    document.getElementById('replayCnc')?.addEventListener('click', playCnc);
+    if (!reduceMotion && window.gsap && window.ScrollTrigger && window.DrawSVGPlugin && window.MotionPathPlugin) {
+      ScrollTrigger.create({ trigger: '#cnc', start: 'top 76%', once: true, onEnter: playCnc });
+    }
+
+    // 5. Reviews ribbon: zero-dependency rAF + mouse drag + axis-locked touch swipe + arrows
+    const reviewTrack = document.getElementById('reviewTrack');
+    const reviewMask = document.getElementById('reviewMask');
+    const revPrev = document.getElementById('revPrev');
+    const revNext = document.getElementById('revNext');
+    if (reviewTrack && reviewMask) {
+      let rx = 0, rHover = false, rDrag = false, lastX = 0, dragVel = 0, nudge = 0;
+      let tStartX = 0, tStartY = 0, tAxis = null;
+
+      reviewMask.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') rHover = true; });
+      reviewMask.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rHover = false; });
+
+      // Mouse drag
+      reviewMask.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        rDrag = true;
+        lastX = e.clientX;
+        dragVel = 0;
+        nudge = 0;
+        reviewMask.classList.add('is-dragging');
+        reviewMask.setPointerCapture(e.pointerId);
+      });
+      reviewMask.addEventListener('pointermove', (e) => {
+        if (!rDrag || e.pointerType !== 'mouse') return;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+        rx += dx;
+        dragVel = dx;
+      });
+      const endMouseDrag = () => {
+        if (!rDrag) return;
+        rDrag = false;
+        reviewMask.classList.remove('is-dragging');
+      };
+      reviewMask.addEventListener('pointerup', endMouseDrag);
+      reviewMask.addEventListener('pointercancel', endMouseDrag);
+
+      // Native touch swipe with horizontal axis lock
+      reviewMask.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        tStartX = lastX = e.touches[0].clientX;
+        tStartY = e.touches[0].clientY;
+        tAxis = null;
+        dragVel = 0;
+        nudge = 0;
+      }, { passive: true });
+      reviewMask.addEventListener('touchmove', (e) => {
+        if (e.touches.length !== 1) return;
+        const cx = e.touches[0].clientX;
+        const cy = e.touches[0].clientY;
+        if (!tAxis) {
+          const adx = Math.abs(cx - tStartX);
+          const ady = Math.abs(cy - tStartY);
+          if (adx < 6 && ady < 6) return;
+          tAxis = adx > ady ? 'x' : 'y';
+          if (tAxis === 'x') rDrag = true;
+        }
+        if (tAxis === 'x') {
+          e.preventDefault();
+          const dx = cx - lastX;
+          lastX = cx;
+          rx += dx;
+          dragVel = dx;
+        }
+      }, { passive: false });
+      const endTouchDrag = () => {
+        rDrag = false;
+        tAxis = null;
+      };
+      reviewMask.addEventListener('touchend', endTouchDrag, { passive: true });
+      reviewMask.addEventListener('touchcancel', endTouchDrag, { passive: true });
+
+      const stepCard = (dir) => { nudge += dir * (window.innerWidth <= 640 ? 334 : 408); };
+      revPrev?.addEventListener('click', () => stepCard(1));
+      revNext?.addEventListener('click', () => stepCard(-1));
+
+      const tickReviews = () => {
+        if (!rDrag) {
+          if (Math.abs(nudge) > 0.4) {
+            const delta = nudge * 0.14;
+            rx += delta;
+            nudge -= delta;
+          } else {
+            nudge = 0;
+            if (Math.abs(dragVel) > 0.15) {
+              rx += dragVel;
+              dragVel *= 0.92;
+            } else if (!rHover && !reduceMotion) {
+              rx -= 0.65;
+            }
+          }
+        }
+        const half = reviewTrack.scrollWidth / 2;
+        if (half > 0) {
+          while (rx <= -half) rx += half;
+          while (rx > 0) rx -= half;
+        }
+        reviewTrack.style.transform = `translate3d(${rx.toFixed(2)}px,0,0)`;
+        requestAnimationFrame(tickReviews);
+      };
+      requestAnimationFrame(tickReviews);
     }
 
     // Unified proximity LED glow across Hero Form, CNC Blueprint Stage, and Contact Cards
@@ -1215,7 +1268,7 @@
       el.classList.add('is-open');
     }
   </script>
-  <script src="mobile-nav.js"></script>
-  <script src="cookie-banner.js"></script>
+  <script src="mobile-nav.js?v=2"></script>
+  <script src="cookie-banner.js?v=2"></script>
 </body>
 </html>

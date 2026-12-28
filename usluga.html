@@ -33,7 +33,7 @@
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
@@ -506,9 +506,9 @@
     <div class="lb-count" id="lbCount"></div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hdr = document.querySelector('.header');
@@ -755,7 +755,7 @@
       bindGlow();
     })();
   </script>
-  <script src="mobile-nav.js"></script>
-  <script src="cookie-banner.js"></script>
+  <script src="mobile-nav.js?v=2"></script>
+  <script src="cookie-banner.js?v=2"></script>
 </body>
 </html>

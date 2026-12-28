@@ -33,7 +33,7 @@
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
@@ -293,7 +293,7 @@
       .c-grid { grid-template-columns: repeat(2, 1fr); }
       .stack-card, .quote-box { grid-template-columns: 1fr; }
       .stack-card { height: auto; }
-      .stack-outer { position: static; }
+      .stack-outer { position: sticky; top: 14px; }
     }
     @media (max-width: 680px) {
       .container { max-width: 100%; padding: 0 18px; }
@@ -307,7 +307,15 @@
       .c-box .ico { width: 20px; height: 20px; }
       .c-box .ico svg { width: 11px; height: 11px; }
       .c-box .ico--max img { width: 20px; height: 20px; border-radius: 5px; }
-      .stack-card__body { padding: 24px 20px; gap: 16px; }
+      .stack-wrap { gap: 20px; }
+      .stack-card__body { padding: 18px 18px 20px; gap: 12px; }
+      .stack-card h2 { font-size: 21px; margin-bottom: 6px; }
+      .stack-card p { font-size: 13.5px; line-height: 1.45; }
+      .stack-pts { font-size: 12.5px; gap: 5px; margin-top: 10px; }
+      .stack-actions { gap: 8px; }
+      .btn-orange, .btn-ghost { padding: 9px 14px; font-size: 13px; }
+      .stack-card__img { height: 155px; }
+      .stack-blueprint { min-height: 155px; padding: 18px; }
       .quote-box { padding: 26px 20px; gap: 24px; }
       .footer__in, .footer__sub { flex-direction: column; align-items: flex-start; gap: 8px; }
     }
@@ -747,9 +755,9 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hdr = document.querySelector('.header');
@@ -761,10 +769,7 @@
       stackTweens = [];
       const visible = [...document.querySelectorAll('.stack-outer:not(.is-hidden)')];
       if (window.gsap) visible.forEach(el => gsap.set(el, { scale: 1 }));
-      if (reduceMotion || window.innerWidth <= 1024 || !window.gsap || !window.ScrollTrigger) {
-        if (window.ScrollTrigger) ScrollTrigger.refresh();
-        return;
-      }
+      if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
       visible.forEach((card, i) => {
         if (i === visible.length - 1) return;
         const tw = gsap.to(card, {
@@ -784,16 +789,27 @@
 
     let lenisInstance = null;
 
-    if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
+    if (window.gsap && window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
-      lenisInstance = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
-      lenisInstance.on('scroll', ({ scroll, limit }) => {
-        ScrollTrigger.update();
-        hdr.classList.toggle('is-scrolled', scroll > 24);
-        if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
-      });
-      gsap.ticker.add(t => lenisInstance.raf(t * 1000));
-      gsap.ticker.lagSmoothing(0);
+      if (!reduceMotion && window.Lenis) {
+        lenisInstance = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+        lenisInstance.on('scroll', ({ scroll, limit }) => {
+          ScrollTrigger.update();
+          hdr.classList.toggle('is-scrolled', scroll > 24);
+          if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
+        });
+        gsap.ticker.add(t => lenisInstance.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        const onNativeScroll = () => {
+          const scroll = window.scrollY;
+          const limit = document.documentElement.scrollHeight - window.innerHeight;
+          hdr.classList.toggle('is-scrolled', scroll > 24);
+          if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
+        };
+        window.addEventListener('scroll', onNativeScroll, { passive: true });
+        onNativeScroll();
+      }
 
       buildStackMotion();
 
@@ -802,7 +818,8 @@
           const id = a.getAttribute('href');
           if (id && id.length > 1 && document.querySelector(id)) {
             e.preventDefault();
-            lenisInstance.scrollTo(id, { offset: -74, duration: 1.1 });
+            if (lenisInstance) lenisInstance.scrollTo(id, { offset: -74, duration: 1.1 });
+            else document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
       });
@@ -872,7 +889,7 @@
       }
     }, { passive: true });
   </script>
-  <script src="mobile-nav.js"></script>
-  <script src="cookie-banner.js"></script>
+  <script src="mobile-nav.js?v=2"></script>
+  <script src="cookie-banner.js?v=2"></script>
 </body>
 </html>

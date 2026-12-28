@@ -18,7 +18,7 @@
     .cookie-banner p { font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.72); margin: 0; }
     .cookie-banner__actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .cookie-banner__btn {
-      flex: 1; min-width: 120px; height: 36px; padding: 0 12px;
+      flex: 1; min-width: 120px; height: 38px; padding: 0 12px;
       border-radius: 8px; font-size: 12.5px; font-weight: 700;
       cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
@@ -30,8 +30,9 @@
     .cookie-banner__btn--accept { border: none; background: #EE7012; color: #fff; }
     .cookie-banner__btn--accept:hover { background: #D96008; }
     @media (max-width: 640px) {
-      .cookie-banner { left: 12px; right: 12px; bottom: 12px; width: auto; }
-      .cookie-banner__actions { flex-direction: column-reverse; }
+      .cookie-banner { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 16px; gap: 12px; }
+      .cookie-banner__actions { flex-direction: column-reverse; gap: 8px; }
+      .cookie-banner__btn { flex: 0 0 auto; width: 100%; height: 44px; min-height: 44px; font-size: 13.5px; }
     }
   `;
   document.head.appendChild(style);
