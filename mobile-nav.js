@@ -43,11 +43,12 @@
       padding: 20px 22px 28px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
       overflow-y: auto;
+      visibility: hidden;
       transform: translateX(100%);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.28s;
       box-shadow: -16px 0 40px rgba(0, 0, 0, 0.32);
     }
-    .mob-nav.is-open { transform: translateX(0); }
+    .mob-nav.is-open { visibility: visible; transform: translateX(0); transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
     .mob-nav__top { display: flex; justify-content: space-between; align-items: center; }
     .mob-nav__brand { font-family: var(--f-meta, inherit); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
     .mob-nav__close {
@@ -55,7 +56,7 @@
       border: 1px solid rgba(255,255,255,0.16); background: transparent; color: #fff;
       font-size: 20px; line-height: 1; display: grid; place-items: center; cursor: pointer;
     }
-    .mob-nav__links { display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.1); }
+    .mob-nav__links { display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 18px; }
     .mob-nav__links a {
       min-height: 52px; display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -80,6 +81,8 @@
         -webkit-backdrop-filter: none;
         transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
       }
+      .header .header__in { height: 70px; }
+      .header .logo img { height: 38px; }
       .header.is-hidden { transform: translateY(-105%); box-shadow: none; }
       .mob-filter { transition: top 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
       body.hdr-hidden .mob-filter { top: 0; }
@@ -101,7 +104,8 @@
   const burger = document.querySelector('.burger');
   if (!burger) return;
 
-  const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const rawPage = (location.pathname.replace(/\/+$/, '').split('/').pop() || 'index.html').toLowerCase();
+  const page = rawPage === '' || rawPage.endsWith('.html') ? rawPage : `${rawPage}.html`;
   const isHome = page === 'index.html' || page === '';
   const links = [
     { href: 'index.html', label: 'Главная', active: isHome },
@@ -114,15 +118,18 @@
   backdrop.className = 'mob-nav-backdrop';
   const drawer = document.createElement('aside');
   drawer.className = 'mob-nav';
+  drawer.setAttribute('role', 'dialog');
+  drawer.setAttribute('aria-modal', 'true');
   drawer.setAttribute('aria-label', 'Мобильное меню');
   drawer.setAttribute('data-lenis-prevent', '');
+  drawer.inert = true;
   drawer.innerHTML = `
     <div>
       <div class="mob-nav__top">
         <span class="mob-nav__brand">РПК «Колибри»</span>
         <button type="button" class="mob-nav__close" aria-label="Закрыть меню">×</button>
       </div>
-      <nav class="mob-nav__links" style="margin-top:18px">
+      <nav class="mob-nav__links">
         ${links.map(l => `<a href="${l.href}"${l.active ? ' class="is-active"' : ''}>${l.label}<span>→</span></a>`).join('')}
       </nav>
     </div>
@@ -130,27 +137,46 @@
       <a href="tel:+79128712225" class="mob-nav__tel">+7 (912) 871-22-25</a>
       <div class="mob-nav__icons">
         <a href="#" class="ico ico--max" title="MAX" aria-label="MAX"><img src="max-logo.svg" alt="MAX" /></a>
-        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
+        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
       </div>
       <div class="mob-nav__addr">г. Ижевск, ул. Пойма, 75г<br />Пн–Пт 9:00–18:00</div>
     </div>
   `;
   document.body.append(backdrop, drawer);
 
+  const closeBtn = drawer.querySelector('.mob-nav__close');
+  let isOpen = false;
+  let prevFocus = null;
   const setOpen = (open) => {
+    if (open === isOpen) return;
+    isOpen = open;
+    drawer.inert = !open;
     burger.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     backdrop.classList.toggle('is-open', open);
     drawer.classList.toggle('is-open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      prevFocus = document.activeElement;
+      document.body.style.overflow = 'hidden';
+      if (window.__lenis) window.__lenis.stop();
+      closeBtn.focus();
+    } else {
+      if (!document.querySelector('.lightbox.is-open')) {
+        document.body.style.overflow = '';
+        if (window.__lenis) window.__lenis.start();
+      }
+      if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+      prevFocus = null;
+    }
   };
 
-  burger.addEventListener('click', () => setOpen(!drawer.classList.contains('is-open')));
+  burger.addEventListener('click', () => setOpen(!isOpen));
   backdrop.addEventListener('click', () => setOpen(false));
-  drawer.querySelector('.mob-nav__close').addEventListener('click', () => setOpen(false));
+  closeBtn.addEventListener('click', () => setOpen(false));
   drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen) setOpen(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 1024 && isOpen) setOpen(false); }, { passive: true });
 
   // Smart slide-away header on mobile/tablet (fixes Telegram WebView sticky quirks)
   const hdr = document.querySelector('.header');

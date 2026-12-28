@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Услуги производства — РПК «Колибри» (Ижевск)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,6 +41,7 @@
     button, input { font-family: inherit; }
     button { cursor: pointer; }
     :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    section[id] { scroll-margin-top: 84px; }
 
     .container {
       max-width: min(1680px, 92vw);
@@ -234,6 +236,11 @@
       background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35);
       color: #86EFAC; font-size: 12px; font-weight: 600;
     }
+    .q-err {
+      display: none; padding: 10px 12px; border-radius: 8px;
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FCA5A5; font-size: 12px; font-weight: 600;
+    }
     .form__consent {
       display: flex; align-items: flex-start; gap: 8px;
       font-size: 11.5px; line-height: 1.4; color: rgba(255, 255, 255, 0.52);
@@ -293,7 +300,8 @@
       .c-grid { grid-template-columns: repeat(2, 1fr); }
       .stack-card, .quote-box { grid-template-columns: 1fr; }
       .stack-card { height: auto; }
-      .stack-outer { position: sticky; top: 14px; }
+      .stack-outer { position: sticky; top: 82px; transition: top 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+      body.hdr-hidden .stack-outer { top: 14px; }
     }
     @media (max-width: 680px) {
       .container { max-width: 100%; padding: 0 18px; }
@@ -356,7 +364,7 @@
         <a href="tel:+79128712225" class="tel-link">+7 (912) 871-22-25</a>
         <div class="icons">
           <a href="#" class="ico ico--max" title="MAX" aria-label="MAX"><img src="max-logo.svg" alt="MAX" /></a>
-          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
+          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
         </div>
       </div>
       <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
@@ -364,6 +372,7 @@
     <div class="scroll-prog" id="scrollProg"></div>
   </header>
 
+  <main>
   <!-- PAGE HERO + CATEGORY FILTER BUTTONS -->
   <section class="u-hero">
     <div class="container">
@@ -373,10 +382,10 @@
         <p class="u-hero__sub">Собственное производство наружной и интерьерной рекламы в Ижевске на ул. Пойма, 75г. Бесплатный замер, дизайн-макет, изготовление и монтаж.</p>
       </div>
       <div class="filters" id="filterBar">
-        <button type="button" class="f-btn is-on" data-cat="all">Все услуги <span>12</span></button>
-        <button type="button" class="f-btn" data-cat="outdoor">Вывески и наружная реклама <span>6</span></button>
-        <button type="button" class="f-btn" data-cat="cnc">ЧПУ, стенды и таблички <span>3</span></button>
-        <button type="button" class="f-btn" data-cat="auto">Авто, баннеры и стенды <span>3</span></button>
+        <button type="button" class="f-btn is-on" aria-pressed="true" data-cat="all">Все услуги <span>12</span></button>
+        <button type="button" class="f-btn" aria-pressed="false" data-cat="outdoor">Вывески и наружная реклама <span>6</span></button>
+        <button type="button" class="f-btn" aria-pressed="false" data-cat="cnc">ЧПУ, стенды и таблички <span>3</span></button>
+        <button type="button" class="f-btn" aria-pressed="false" data-cat="auto">Авто, баннеры и стенды <span>3</span></button>
       </div>
     </div>
   </section>
@@ -691,17 +700,19 @@
               <span class="quote-pill">● Визуализация на фото фасада</span>
             </div>
           </div>
-          <form class="q-form" onsubmit="event.preventDefault(); const cb=this.querySelector('.form__cb'), lbl=this.querySelector('.form__consent'), ok=document.getElementById('qOk'); if(!cb.checked){ cb.classList.add('is-err'); lbl.classList.add('is-err'); ok.style.display='none'; cb.focus(); return; } cb.classList.remove('is-err'); lbl.classList.remove('is-err'); ok.style.display='block';">
-            <input id="quoteTask" type="text" placeholder="Услуга и примерные размеры" required />
-            <input class="num" type="tel" placeholder="+7 (___) ___-__-__" required />
-            <label class="form__consent"><input type="checkbox" class="form__cb" onchange="if(this.checked){this.classList.remove('is-err');this.parentElement.classList.remove('is-err');}" /><span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие</a> на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+          <form class="q-form" id="quoteForm" novalidate>
+            <input id="quoteTask" name="task" type="text" maxlength="300" aria-label="Услуга и примерные размеры" placeholder="Услуга и примерные размеры" required />
+            <input class="num" name="phone" type="tel" maxlength="24" inputmode="tel" autocomplete="tel" aria-label="Номер телефона" placeholder="+7 (___) ___-__-__" required />
+            <label class="form__consent"><input type="checkbox" class="form__cb" name="consent" required /><span>Даю <a href="consent.html" target="_blank" rel="noopener noreferrer">согласие</a> на <a href="privacy.html" target="_blank" rel="noopener noreferrer">обработку персональных данных</a></span></label>
             <button type="submit">Получить расчёт</button>
-            <div id="qOk" class="q-ok">Заявка принята! Менеджер свяжется с вами в рабочий день.</div>
+            <div id="qErr" class="q-err" role="alert"></div>
+            <div id="qOk" class="q-ok" role="status">Заявка принята! Менеджер свяжется с вами в рабочий день.</div>
           </form>
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <!-- SHARED CONTACTS (Unified LED Glow) -->
   <section class="contacts" id="contacts">
@@ -713,7 +724,7 @@
             <b class="num">+7 (912) 871-22-25</b>
           </div>
         </a>
-        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener" class="c-box" data-led-glow>
+        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="c-box" data-led-glow>
           <div class="c-box__in">
             <small>Соцсеть</small>
             <div class="c-box__row">
@@ -731,7 +742,7 @@
             </div>
           </div>
         </a>
-        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" class="c-box" data-led-glow>
+        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" rel="noopener noreferrer" class="c-box" data-led-glow>
           <div class="c-box__in">
             <small>Цех в Ижевске</small>
             <b>ул. Пойма, 75г ↗</b>
@@ -746,7 +757,7 @@
     <div class="container">
       <div class="footer__in">
         <span>© 2026 РПК «Колибри» · ИП Анисимова Мария Юрьевна</span>
-        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
+        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
       </div>
       <div class="footer__sub">
         <span>ОГРНИП 310184109500070 · ИНН 183511414748</span>
@@ -788,40 +799,88 @@
     };
 
     let lenisInstance = null;
+    if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+    if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
+      lenisInstance = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+      window.__lenis = lenisInstance;
+      lenisInstance.on('scroll', ({ scroll, limit }) => {
+        ScrollTrigger.update();
+        hdr.classList.toggle('is-scrolled', scroll > 24);
+        if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
+      });
+      gsap.ticker.add(t => lenisInstance.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const onNativeScroll = () => {
+        const scroll = window.scrollY;
+        const limit = document.documentElement.scrollHeight - window.innerHeight;
+        hdr.classList.toggle('is-scrolled', scroll > 24);
+        if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
+      };
+      window.addEventListener('scroll', onNativeScroll, { passive: true });
+      onNativeScroll();
+    }
 
     if (window.gsap && window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      if (!reduceMotion && window.Lenis) {
-        lenisInstance = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
-        lenisInstance.on('scroll', ({ scroll, limit }) => {
-          ScrollTrigger.update();
-          hdr.classList.toggle('is-scrolled', scroll > 24);
-          if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
-        });
-        gsap.ticker.add(t => lenisInstance.raf(t * 1000));
-        gsap.ticker.lagSmoothing(0);
-      } else {
-        const onNativeScroll = () => {
-          const scroll = window.scrollY;
-          const limit = document.documentElement.scrollHeight - window.innerHeight;
-          hdr.classList.toggle('is-scrolled', scroll > 24);
-          if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
-        };
-        window.addEventListener('scroll', onNativeScroll, { passive: true });
-        onNativeScroll();
-      }
-
       buildStackMotion();
+    }
 
-      document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-          const id = a.getAttribute('href');
-          if (id && id.length > 1 && document.querySelector(id)) {
-            e.preventDefault();
-            if (lenisInstance) lenisInstance.scrollTo(id, { offset: -74, duration: 1.1 });
-            else document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
+    document.querySelectorAll('a[href^="#"]:not([data-service])').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id && id.length > 1 && document.querySelector(id)) {
+          e.preventDefault();
+          if (lenisInstance) lenisInstance.scrollTo(id, { offset: -74, duration: 1.1 });
+          else document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Quote form validation
+    const quoteForm = document.getElementById('quoteForm');
+    if (quoteForm) {
+      const taskInput = document.getElementById('quoteTask');
+      const phoneInput = quoteForm.querySelector('input[name="phone"]');
+      const cb = quoteForm.querySelector('.form__cb');
+      const lbl = quoteForm.querySelector('.form__consent');
+      const ok = document.getElementById('qOk');
+      const err = document.getElementById('qErr');
+      const clearMsgs = () => { ok.style.display = 'none'; err.style.display = 'none'; err.textContent = ''; };
+      const showErr = (msg, focusEl) => {
+        ok.style.display = 'none';
+        err.textContent = msg;
+        err.style.display = 'block';
+        focusEl?.focus();
+      };
+      [taskInput, phoneInput].forEach(inp => inp?.addEventListener('input', clearMsgs));
+      cb?.addEventListener('change', () => {
+        if (cb.checked) {
+          cb.classList.remove('is-err');
+          lbl.classList.remove('is-err');
+        }
+        clearMsgs();
+      });
+      quoteForm.addEventListener('submit', e => {
+        e.preventDefault();
+        if (taskInput.value.trim().length < 2) {
+          showErr('Укажите услугу или примерные размеры (минимум 2 символа).', taskInput);
+          return;
+        }
+        if (phoneInput.value.replace(/\D/g, '').length < 10) {
+          showErr('Введите корректный номер телефона (минимум 10 цифр).', phoneInput);
+          return;
+        }
+        if (!cb.checked) {
+          cb.classList.add('is-err');
+          lbl.classList.add('is-err');
+          showErr('Подтвердите согласие на обработку персональных данных.', cb);
+          return;
+        }
+        cb.classList.remove('is-err');
+        lbl.classList.remove('is-err');
+        err.style.display = 'none';
+        ok.style.display = 'block';
       });
     }
 
@@ -833,6 +892,10 @@
         e.preventDefault();
         const val = `${btn.dataset.service} — `;
         quoteTask.value = val;
+        const ok = document.getElementById('qOk');
+        const err = document.getElementById('qErr');
+        if (ok) ok.style.display = 'none';
+        if (err) { err.style.display = 'none'; err.textContent = ''; }
         const focusTask = () => {
           quoteTask.focus({ preventScroll: true });
           quoteTask.setSelectionRange(val.length, val.length);
@@ -869,8 +932,11 @@
     const allCards = [...document.querySelectorAll('.stack-outer')];
     fBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        fBtns.forEach(b => b.classList.remove('is-on'));
-        btn.classList.add('is-on');
+        fBtns.forEach(b => {
+          const on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
         const cat = btn.dataset.cat;
         allCards.forEach(c => {
           const show = cat === 'all' || c.dataset.cat === cat;
@@ -889,7 +955,7 @@
       }
     }, { passive: true });
   </script>
-  <script src="mobile-nav.js?v=2"></script>
-  <script src="cookie-banner.js?v=2"></script>
+  <script src="mobile-nav.js?v=3"></script>
+  <script src="cookie-banner.js?v=3"></script>
 </body>
 </html>

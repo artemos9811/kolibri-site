@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Услуга — РПК «Колибри» (Ижевск)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,6 +41,7 @@
     button, input { font-family: inherit; }
     button { cursor: pointer; }
     :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    section[id] { scroll-margin-top: 84px; }
 
     .container {
       max-width: min(1680px, 92vw);
@@ -106,6 +108,7 @@
       letter-spacing: -0.025em; line-height: 1.08;
     }
     .sec-note { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+    .sec-note--accent { color: var(--orange); font-weight: 600; }
 
     /* ================= 1. SERVICE HERO ================= */
     .s-hero { padding: 48px 0 64px; }
@@ -185,7 +188,7 @@
     }
 
     .lightbox {
-      position: fixed; inset: 0; z-index: 120;
+      position: fixed; inset: 0; z-index: 1050;
       background: rgba(14, 17, 23, 0.92); backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; padding: 32px;
     }
@@ -377,7 +380,7 @@
         <a href="tel:+79128712225" class="tel-link">+7 (912) 871-22-25</a>
         <div class="icons">
           <a href="#" class="ico ico--max" title="MAX" aria-label="MAX"><img src="max-logo.svg" alt="MAX" /></a>
-          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
+          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
         </div>
       </div>
       <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
@@ -428,7 +431,7 @@
       <div class="container">
         <div class="sec-head">
           <h2 class="sec-h2">Другие услуги</h2>
-          <a href="uslugi.html" class="sec-note" style="color:var(--orange);font-weight:600;">Смотреть все 12 →</a>
+          <a href="uslugi.html" class="sec-note sec-note--accent">Смотреть все 12 →</a>
         </div>
         <div class="rel-shell">
           <button type="button" class="rel-arrow rel-arrow--prev is-disabled" id="relPrev" aria-label="Предыдущие услуги">
@@ -455,7 +458,7 @@
             <b class="num">+7 (912) 871-22-25</b>
           </div>
         </a>
-        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener" class="c-box" data-led-glow>
+        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="c-box" data-led-glow>
           <div class="c-box__in">
             <small>Соцсеть</small>
             <div class="c-box__row">
@@ -473,7 +476,7 @@
             </div>
           </div>
         </a>
-        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" class="c-box" data-led-glow>
+        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" rel="noopener noreferrer" class="c-box" data-led-glow>
           <div class="c-box__in">
             <small>Цех в Ижевске</small>
             <b>ул. Пойма, 75г ↗</b>
@@ -488,7 +491,7 @@
     <div class="container">
       <div class="footer__in">
         <span>© 2026 РПК «Колибри» · ИП Анисимова Мария Юрьевна</span>
-        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
+        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
       </div>
       <div class="footer__sub">
         <span>ОГРНИП 310184109500070 · ИНН 183511414748</span>
@@ -501,30 +504,37 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
     <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
     <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее фото">←</button>
-    <img class="lb-img" id="lbImg" src="" alt="" />
+    <img class="lb-img" id="lbImg" alt="" />
     <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Следующее фото">→</button>
     <div class="lb-count" id="lbCount"></div>
   </div>
 
   <script src="vendor/lenis.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hdr = document.querySelector('.header');
     const prog = document.getElementById('scrollProg');
     let lenisInstance = null;
 
-    if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
+    if (!reduceMotion && window.Lenis && window.gsap) {
       lenisInstance = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+      window.__lenis = lenisInstance;
       lenisInstance.on('scroll', ({ scroll, limit }) => {
-        ScrollTrigger.update();
         hdr.classList.toggle('is-scrolled', scroll > 24);
         if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
       });
       gsap.ticker.add(t => lenisInstance.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
+    } else {
+      const onNativeScroll = () => {
+        const scroll = window.scrollY;
+        const limit = document.documentElement.scrollHeight - window.innerHeight;
+        hdr.classList.toggle('is-scrolled', scroll > 24);
+        if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
+      };
+      window.addEventListener('scroll', onNativeScroll, { passive: true });
+      onNativeScroll();
     }
 
     const bindGlow = () => {
@@ -545,6 +555,18 @@
       });
     };
 
+    const isSafeUrl = (u) => {
+      if (typeof u !== 'string') return false;
+      const trimmed = u.trim();
+      if (!trimmed || /[\u0000-\u001F\u007F\\]/.test(trimmed)) return false;
+      try {
+        const parsed = new URL(trimmed, location.origin);
+        return parsed.protocol === 'https:' || parsed.origin === location.origin;
+      } catch {
+        return false;
+      }
+    };
+
     const el = (tag, cls, text) => {
       const n = document.createElement(tag);
       if (cls) n.className = cls;
@@ -552,34 +574,56 @@
       return n;
     };
 
-    const blueprintHTML = (title) => `
-      <div class="blueprint-box">
-        <span>[ ЖДЁМ РЕАЛЬНОЕ ФОТО ОТ ЦЕХА ]</span>
-        <b>${title}</b>
-        <small>На текущем сайте в этом разделе стоят AI-рендеры — поставим реальные фото объектов после получения от производства.</small>
-      </div>`;
+    const createBlueprint = (title) => {
+      const box = el('div', 'blueprint-box');
+      box.appendChild(el('span', '', '[ ЖДЁМ РЕАЛЬНОЕ ФОТО ОТ ЦЕХА ]'));
+      box.appendChild(el('b', '', title));
+      box.appendChild(el('small', '', 'На текущем сайте в этом разделе стоят AI-рендеры — поставим реальные фото объектов после получения от производства.'));
+      return box;
+    };
+
+    const createRelBlueprint = (title) => {
+      const box = el('div', 'rel-bp');
+      box.appendChild(el('span', '', '[ ЖДЁМ РЕАЛЬНОЕ ФОТО ]'));
+      box.appendChild(el('b', '', title));
+      box.appendChild(el('span', '', 'БЕЗ AI-РЕНДЕРОВ'));
+      return box;
+    };
 
     // Lightbox controller
     let lbImages = [];
     let lbIdx = 0;
+    let prevLbFocus = null;
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
     const lbCount = document.getElementById('lbCount');
+    const lbClose = document.getElementById('lbClose');
 
     const renderLb = () => {
-      lbImg.src = lbImages[lbIdx];
+      const url = lbImages[lbIdx];
+      if (!isSafeUrl(url)) return;
+      lbImg.src = url;
       lbImg.alt = document.getElementById('srvTitle').textContent + ' — фото ' + (lbIdx + 1);
       lbCount.textContent = `${lbIdx + 1} / ${lbImages.length}`;
     };
     const openLb = (i) => {
+      if (!lbImages.length) return;
+      prevLbFocus = document.activeElement;
       lbIdx = i;
       renderLb();
       lb.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
       if (lenisInstance) lenisInstance.stop();
+      lbClose.focus();
     };
     const closeLb = () => {
       lb.classList.remove('is-open');
-      if (lenisInstance) lenisInstance.start();
+      if (!document.querySelector('.mob-nav.is-open')) {
+        document.body.style.overflow = '';
+        if (lenisInstance) lenisInstance.start();
+      }
+      if (prevLbFocus && typeof prevLbFocus.focus === 'function') prevLbFocus.focus();
+      prevLbFocus = null;
     };
     const stepLb = (dir) => {
       if (!lbImages.length) return;
@@ -587,7 +631,7 @@
       renderLb();
     };
 
-    document.getElementById('lbClose').addEventListener('click', closeLb);
+    lbClose.addEventListener('click', closeLb);
     document.getElementById('lbPrev').addEventListener('click', () => stepLb(-1));
     document.getElementById('lbNext').addEventListener('click', () => stepLb(1));
     lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
@@ -598,13 +642,44 @@
       if (e.key === 'ArrowRight') stepLb(1);
     });
 
+    // Smooth anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id && id.length > 1 && document.querySelector(id)) {
+          e.preventDefault();
+          if (lenisInstance) {
+            lenisInstance.scrollTo(id, { offset: -74, duration: 1.0 });
+          } else {
+            document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
     (async () => {
+      let all = null;
+      try {
+        const res = await fetch('services-data.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        all = await res.json();
+        if (!all || typeof all !== 'object' || Array.isArray(all)) throw new Error('Invalid JSON');
+      } catch {
+        document.getElementById('crumbTitle').textContent = 'Ошибка загрузки';
+        document.getElementById('srvTitle').textContent = 'Не удалось загрузить услугу';
+        document.getElementById('srvLead').textContent = 'Попробуйте обновить страницу или позвоните нам: +7 (912) 871-22-25.';
+        document.getElementById('gallery').style.display = 'none';
+        document.getElementById('faq').style.display = 'none';
+        document.getElementById('related').style.display = 'none';
+        bindGlow();
+        return;
+      }
+
       const params = new URLSearchParams(window.location.search);
       const slug = params.get('slug') || 'svetovye-bukvy';
-
-      const res = await fetch('services-data.json');
-      const all = await res.json();
-      const s = all[slug] || all['svetovye-bukvy'];
+      const fallbackKey = Object.hasOwn(all, 'svetovye-bukvy') ? 'svetovye-bukvy' : Object.keys(all)[0];
+      const s = Object.hasOwn(all, slug) ? all[slug] : all[fallbackKey];
+      if (!s) return;
 
       document.title = `${s.title} в Ижевске — РПК «Колибри»`;
       document.getElementById('crumbTitle').textContent = s.title;
@@ -614,25 +689,27 @@
       const bulletsWrap = document.getElementById('srvBullets');
       s.bullets.forEach(b => bulletsWrap.appendChild(el('div', '', b)));
 
+      const safeImages = Array.isArray(s.images) ? s.images.filter(isSafeUrl) : [];
+
       // Hero media
       const heroMedia = document.getElementById('srvHeroMedia');
-      if (s.images.length) {
+      if (safeImages.length) {
         const img = el('img');
-        img.src = s.images[0];
+        img.src = safeImages[0];
         img.alt = s.title;
         heroMedia.appendChild(img);
       } else {
-        heroMedia.innerHTML = blueprintHTML(s.title);
+        heroMedia.appendChild(createBlueprint(s.title));
       }
 
       // Gallery
       const galContainer = document.getElementById('galContainer');
       const galCount = document.getElementById('galCount');
-      if (s.images.length) {
-        lbImages = s.images;
-        galCount.textContent = `${s.images.length} реальных фото · нажмите для просмотра`;
+      if (safeImages.length) {
+        lbImages = safeImages;
+        galCount.textContent = `${safeImages.length} реальных фото · нажмите для просмотра`;
         const grid = el('div', 'gal-grid');
-        s.images.forEach((src, i) => {
+        safeImages.forEach((src, i) => {
           const btn = el('button', 'gal-item');
           btn.type = 'button';
           btn.setAttribute('aria-label', `Открыть фото ${i + 1}`);
@@ -648,7 +725,7 @@
       } else {
         galCount.textContent = 'Без AI-рендеров';
         const wrap = el('div', 'gal-placeholder');
-        wrap.innerHTML = blueprintHTML(s.title);
+        wrap.appendChild(createBlueprint(s.title));
         galContainer.appendChild(wrap);
       }
 
@@ -671,17 +748,18 @@
 
       others.forEach(r => {
         const card = el('a', 'rel-card');
-        card.href = `usluga.html?slug=${r.slug}`;
+        card.href = `usluga.html?slug=${encodeURIComponent(r.slug)}`;
         card.draggable = false;
         const imgBox = el('div', 'rel-img');
-        if (r.images.length) {
+        const rImages = Array.isArray(r.images) ? r.images.filter(isSafeUrl) : [];
+        if (rImages.length) {
           const im = el('img');
-          im.src = r.images[0];
+          im.src = rImages[0];
           im.alt = r.title;
           im.loading = 'lazy';
           imgBox.appendChild(im);
         } else {
-          imgBox.innerHTML = `<div class="rel-bp"><span>[ ЖДЁМ РЕАЛЬНОЕ ФОТО ]</span><b>${r.title}</b><span>БЕЗ AI-РЕНДЕРОВ</span></div>`;
+          imgBox.appendChild(createRelBlueprint(r.title));
         }
         const body = el('div', 'rel-body');
         body.appendChild(el('strong', '', r.title));
@@ -691,7 +769,7 @@
         relTrack.appendChild(card);
       });
 
-      let rx = 0, rDrag = false, rMoved = false, rLastX = 0;
+      let rx = 0, rDrag = false, rMoved = false, rCaptured = false, rStartX = 0, rLastX = 0;
       const getMaxScroll = () => Math.max(0, relTrack.scrollWidth - relMask.clientWidth);
       const updateArrows = () => {
         const maxS = getMaxScroll();
@@ -710,26 +788,37 @@
       };
 
       relMask.addEventListener('pointerdown', e => {
-        rDrag = true; rMoved = false; rLastX = e.clientX;
-        relMask.classList.add('is-dragging');
-        relMask.setPointerCapture(e.pointerId);
+        if (e.button !== 0) return;
+        rDrag = true; rMoved = false; rCaptured = false;
+        rStartX = rLastX = e.clientX;
       });
       relMask.addEventListener('pointermove', e => {
         if (!rDrag) return;
+        if (!rMoved && Math.abs(e.clientX - rStartX) > 6) {
+          rMoved = true;
+          rCaptured = true;
+          relMask.classList.add('is-dragging');
+          relMask.setPointerCapture(e.pointerId);
+        }
+        if (!rMoved) return;
         const dx = e.clientX - rLastX;
-        if (Math.abs(dx) > 4) rMoved = true;
         rLastX = e.clientX;
         setRelX(rx + dx, false);
       });
-      const endRelDrag = () => {
+      const endRelDrag = (e) => {
         if (!rDrag) return;
         rDrag = false;
+        if (rCaptured && e && relMask.hasPointerCapture?.(e.pointerId)) {
+          relMask.releasePointerCapture(e.pointerId);
+        }
+        rCaptured = false;
         relMask.classList.remove('is-dragging');
+        if (rMoved) setTimeout(() => { rMoved = false; }, 0);
       };
       relMask.addEventListener('pointerup', endRelDrag);
       relMask.addEventListener('pointercancel', endRelDrag);
       relTrack.addEventListener('click', e => {
-        if (rMoved) { e.preventDefault(); rMoved = false; }
+        if (rMoved && e.detail !== 0) { e.preventDefault(); rMoved = false; }
       });
 
       relPrev.addEventListener('click', () => setRelX(rx + 306, true));
@@ -737,25 +826,10 @@
       window.addEventListener('resize', () => setRelX(rx, false));
       requestAnimationFrame(updateArrows);
 
-      // Smooth anchor links
-      document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-          const id = a.getAttribute('href');
-          if (id && id.length > 1 && document.querySelector(id)) {
-            e.preventDefault();
-            if (lenisInstance) {
-              lenisInstance.scrollTo(id, { offset: -74, duration: 1.0 });
-            } else {
-              document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          }
-        });
-      });
-
       bindGlow();
     })();
   </script>
-  <script src="mobile-nav.js?v=2"></script>
-  <script src="cookie-banner.js?v=2"></script>
+  <script src="mobile-nav.js?v=3"></script>
+  <script src="cookie-banner.js?v=3"></script>
 </body>
 </html>

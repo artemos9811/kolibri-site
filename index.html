@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>РПК «Колибри» — Наружная реклама, ЧПУ и брендирование авто в Ижевске</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,6 +41,7 @@
     button, input { font-family: inherit; }
     button { cursor: pointer; }
     :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    section[id] { scroll-margin-top: 84px; }
 
     .container {
       max-width: min(1680px, 92vw);
@@ -260,6 +262,16 @@
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.35);
       color: #86EFAC;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .form__err {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FCA5A5;
       font-size: 12px;
       font-weight: 600;
     }
@@ -728,7 +740,7 @@
   <!-- LOCKED HEADER -->
   <header class="header">
     <div class="container header__in">
-      <a href="#" class="logo"><img src="https://kolibri-reklama.ru/img/logo.png" alt="РПК Колибри" /></a>
+      <a href="index.html" class="logo"><img src="https://kolibri-reklama.ru/img/logo.png" alt="РПК Колибри" /></a>
       <nav class="nav" aria-label="Навигация">
         <a href="uslugi.html">Услуги</a>
         <a href="raboty.html">Наши работы</a>
@@ -738,7 +750,7 @@
         <a href="tel:+79128712225" class="tel-link">+7 (912) 871-22-25</a>
         <div class="icons">
           <a href="#" class="ico ico--max" title="MAX" aria-label="MAX"><img src="max-logo.svg" alt="MAX" /></a>
-          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
+          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
         </div>
       </div>
       <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
@@ -746,6 +758,7 @@
     <div class="scroll-prog" id="scrollProg"></div>
   </header>
 
+  <main>
   <!-- LOCKED HERO -->
   <section class="hero">
     <div class="container hero__grid">
@@ -767,17 +780,18 @@
       </div>
 
       <div class="form-wrap" data-led-glow>
-        <form class="form" onsubmit="event.preventDefault(); const cb=this.querySelector('.form__cb'), lbl=this.querySelector('.form__consent'), ok=document.getElementById('fOk'); if(!cb.checked){ cb.classList.add('is-err'); lbl.classList.add('is-err'); ok.style.display='none'; cb.focus(); return; } cb.classList.remove('is-err'); lbl.classList.remove('is-err'); ok.style.display='block';">
+        <form class="form" id="heroForm" novalidate>
           <div class="form__live"><i></i>Бесплатный замер · ответим в рабочий день</div>
-          <div class="form__seg">
-            <button type="button" class="is-on" onclick="togSeg(this)">Есть фото / макет</button>
-            <button type="button" onclick="togSeg(this)">Нужен замер</button>
+          <div class="form__seg" role="group" aria-label="Формат обращения">
+            <button type="button" class="is-on" aria-pressed="true" data-mode="Есть фото / макет">Есть фото / макет</button>
+            <button type="button" aria-pressed="false" data-mode="Нужен замер">Нужен замер</button>
           </div>
-          <input type="text" placeholder="Кратко о задаче" required />
-          <input class="num" type="tel" placeholder="+7 (___) ___-__-__" required />
-          <label class="form__consent"><input type="checkbox" class="form__cb" onchange="if(this.checked){this.classList.remove('is-err');this.parentElement.classList.remove('is-err');}" /><span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие</a> на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+          <input type="text" name="task" maxlength="300" aria-label="Кратко о задаче" placeholder="Кратко о задаче" required />
+          <input class="num" type="tel" name="phone" maxlength="24" inputmode="tel" autocomplete="tel" aria-label="Номер телефона" placeholder="+7 (___) ___-__-__" required />
+          <label class="form__consent"><input type="checkbox" class="form__cb" name="consent" required /><span>Даю <a href="consent.html" target="_blank" rel="noopener noreferrer">согласие</a> на <a href="privacy.html" target="_blank" rel="noopener noreferrer">обработку персональных данных</a></span></label>
           <button type="submit" class="form__btn">Рассчитать стоимость</button>
-          <div id="fOk" class="form__ok">Заявка принята! Менеджер свяжется с вами в рабочий день.</div>
+          <div id="fErr" class="form__err" role="alert"></div>
+          <div id="fOk" class="form__ok" role="status">Заявка принята! Менеджер свяжется с вами в рабочий день.</div>
         </form>
       </div>
     </div>
@@ -789,7 +803,7 @@
     <div class="mw">
       <div class="mq" id="marqueeTrack">
         <span>Талан</span><span>CFMOTO</span><span>Энергогарант</span><span>DPD</span><span>ИКУР</span><span>Хлебница</span><span>Академика</span><span>anex</span><span>HydroCube</span><span>ЭЛЕКТРОГРАД PRO</span>
-        <span>Талан</span><span>CFMOTO</span><span>Энергогарант</span><span>DPD</span><span>ИКУР</span><span>Хлебница</span><span>Академика</span><span>anex</span><span>HydroCube</span><span>ЭЛЕКТРОГРАД PRO</span>
+        <span aria-hidden="true">Талан</span><span aria-hidden="true">CFMOTO</span><span aria-hidden="true">Энергогарант</span><span aria-hidden="true">DPD</span><span aria-hidden="true">ИКУР</span><span aria-hidden="true">Хлебница</span><span aria-hidden="true">Академика</span><span aria-hidden="true">anex</span><span aria-hidden="true">HydroCube</span><span aria-hidden="true">ЭЛЕКТРОГРАД PRO</span>
       </div>
     </div>
   </section>
@@ -803,7 +817,7 @@
       </div>
 
       <div class="strips">
-        <div class="st is-open" onmouseenter="openSt(this)" onclick="openSt(this)">
+        <div class="st is-open" tabindex="0" role="button" aria-expanded="true">
           <img src="https://kolibri-reklama.ru/img/works/g/svetovye-bukvy-2-800.webp" alt="Световые буквы ИКУР" />
           <div class="st__in">
             <h3>Световые буквы</h3>
@@ -811,7 +825,7 @@
           </div>
         </div>
 
-        <div class="st" onmouseenter="openSt(this)" onclick="openSt(this)">
+        <div class="st" tabindex="0" role="button" aria-expanded="false">
           <img src="https://kolibri-reklama.ru/img/works/g/rezka-gravirovka-2-800.webp" alt="Лазерная гравировка QR" />
           <div class="st__in">
             <h3>ЧПУ и лазер</h3>
@@ -819,7 +833,7 @@
           </div>
         </div>
 
-        <div class="st" onmouseenter="openSt(this)" onclick="openSt(this)">
+        <div class="st" tabindex="0" role="button" aria-expanded="false">
           <img src="https://kolibri-reklama.ru/img/works/g/brendirovanie-avto-14-800.webp" alt="Оклейка авто АК Автокрафт" />
           <div class="st__in">
             <h3>Оклейка авто</h3>
@@ -827,7 +841,7 @@
           </div>
         </div>
 
-        <div class="st" onmouseenter="openSt(this)" onclick="openSt(this)">
+        <div class="st" tabindex="0" role="button" aria-expanded="false">
           <img src="https://kolibri-reklama.ru/img/works/g/obemnye-bukvy-6-800.webp" alt="Фасадная вывеска Энергогарант" />
           <div class="st__in">
             <h3>Вывески</h3>
@@ -835,7 +849,7 @@
           </div>
         </div>
 
-        <div class="st" onmouseenter="openSt(this)" onclick="openSt(this)">
+        <div class="st" tabindex="0" role="button" aria-expanded="false">
           <img src="https://kolibri-reklama.ru/img/works/g/polotna-9-800.webp" alt="Баннер OMODA JAECOO" />
           <div class="st__in">
             <h3>Баннеры</h3>
@@ -882,7 +896,7 @@
           <path class="cnc-letter" d="M686 135 A36 36 0 1 0 758 135 A36 36 0 1 0 686 135" stroke="#FFFFFF" stroke-width="3" />
           <path class="cnc-letter" d="M804 172 V98 H856 C874 98 874 138 856 138 H804 M840 138 L872 172" stroke="#EE7012" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
           <path class="cnc-letter" d="M906 135 A36 36 0 1 0 978 135 A36 36 0 1 0 906 135" stroke="#EE7012" stroke-width="3" />
-          <circle id="cncSpark" r="7" fill="#FFF" stroke="#EE7012" stroke-width="4" filter="url(#sparkGlow)" />
+          <circle id="cncSpark" r="7" fill="#FFF" stroke="#EE7012" stroke-width="4" filter="url(#sparkGlow)" opacity="0" />
         </svg>
         </div>
       </div>
@@ -931,31 +945,31 @@
           <div class="rib-card__foot"><div><strong>Лия Шафер</strong><span>Яндекс Карты · 29 августа 2021</span></div><span class="ym-dot">Я</span></div>
         </article>
         <!-- seamless loop duplicate -->
-        <article class="rib-card">
+        <article class="rib-card" aria-hidden="true">
           <p>«Я очень доволен работой, Светящийся баннер получился просто потрясающим — ярким, эффектным и привлекающим внимание. Команда проявила профессионализм, учла все мои пожелания и вложила реальные усилия в создание действительно качественного продукта. Результат превзошел все ожидания! Обязательно обращусь снова и рекомендую эту компанию всем, кому нужен эффективный и яркий рекламный носитель.»</p>
           <div class="rib-card__foot"><div><strong>Константин Б.</strong><span>Яндекс Карты · 25 августа</span></div><span class="ym-dot">Я</span></div>
         </article>
-        <article class="rib-card">
+        <article class="rib-card" aria-hidden="true">
           <p>«Заказывали детали для радиаторов — всё супер! Сделали как надо, подошли идеально, ничего переделывать не пришлось. И самое приятное: на сообщения отвечают сразу, не надо сидеть и ждать. Сроки тоже не сорвали. Однозначно советую!»</p>
           <div class="rib-card__foot"><div><strong>Анастасия Кальтымова</strong><span>Яндекс Карты · 21 октября</span></div><span class="ym-dot">Я</span></div>
         </article>
-        <article class="rib-card">
+        <article class="rib-card" aria-hidden="true">
           <p>«Хороший мастер по вырезке, все доходчиво объясняет и помогает найти лучший вариант по решении задачи! Рекомендую так же хоббистам которые занимаются макетированием самолётов, кораблей и тд тп.»</p>
           <div class="rib-card__foot"><div><strong>Александр А.</strong><span>Яндекс Карты · 21 сентября</span></div><span class="ym-dot">Я</span></div>
         </article>
-        <article class="rib-card">
+        <article class="rib-card" aria-hidden="true">
           <p>«Отличная работа! Пообедать не успел- пишут: приезжайте, заказ готов! :) Все объяснили , растолковали, как лучше сделать, какой вариант выбрать для моей задачи. Спасибо.»</p>
           <div class="rib-card__foot"><div><strong>роман оралов</strong><span>Яндекс Карты · 25 августа</span></div><span class="ym-dot">Я</span></div>
         </article>
-        <article class="rib-card">
+        <article class="rib-card" aria-hidden="true">
           <p>«К Дмитрию обращаюсь не первый раз за рекламными наклейками для автомобиля! Всегда всё быстро и качественно, благодарю ✅»</p>
           <div class="rib-card__foot"><div><strong>kiryshakatysha</strong><span>Яндекс Карты · 17 сентября</span></div><span class="ym-dot">Я</span></div>
         </article>
-        <article class="rib-card">
+        <article class="rib-card" aria-hidden="true">
           <p>«Профессионалы своего дела, без лишних слов разобрались с моей проблемой и все решили, рекомендую.»</p>
           <div class="rib-card__foot"><div><strong>Антон К.</strong><span>Яндекс Карты · 8 сентября</span></div><span class="ym-dot">Я</span></div>
         </article>
-        <article class="rib-card">
+        <article class="rib-card" aria-hidden="true">
           <p>«Единственная компания, которая быстро отвечала на письма и сделала заказ за 30 минут. Сделали все как мы хотели. И по размерам и по текстуре банера и за скорость 100 баллов!!! Спасибо Вам большое!»</p>
           <div class="rib-card__foot"><div><strong>Лия Шафер</strong><span>Яндекс Карты · 29 августа 2021</span></div><span class="ym-dot">Я</span></div>
         </article>
@@ -966,6 +980,7 @@
       </button>
     </div>
   </section>
+  </main>
 
   <!-- LOCKED CONTACTS (4 dark graphite LED-glow cards matching Hero Form) -->
   <section class="contacts" id="contacts">
@@ -977,7 +992,7 @@
             <b class="num">+7 (912) 871-22-25</b>
           </div>
         </a>
-        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener" class="c-box" data-led-glow>
+        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="c-box" data-led-glow>
           <div class="c-box__in">
             <small>Соцсеть</small>
             <div class="c-box__row">
@@ -995,7 +1010,7 @@
             </div>
           </div>
         </a>
-        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" class="c-box" data-led-glow>
+        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" rel="noopener noreferrer" class="c-box" data-led-glow>
           <div class="c-box__in">
             <small>Цех в Ижевске</small>
             <b>ул. Пойма, 75г ↗</b>
@@ -1010,7 +1025,7 @@
     <div class="container">
       <div class="footer__in">
         <span>© 2026 РПК «Колибри» · ИП Анисимова Мария Юрьевна</span>
-        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
+        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
       </div>
       <div class="footer__sub">
         <span>ОГРНИП 310184109500070 · ИНН 183511414748</span>
@@ -1039,31 +1054,23 @@
     }
 
     // 1. Silky, lag-free Lenis scroll (with native fallback)
+    let lenisInstance = null;
     if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
-      const lenis = new Lenis({
+      lenisInstance = new Lenis({
         lerp: 0.085,
         wheelMultiplier: 1,
         smoothWheel: true
       });
+      window.__lenis = lenisInstance;
 
-      lenis.on('scroll', ({ scroll, limit }) => {
+      lenisInstance.on('scroll', ({ scroll, limit }) => {
         ScrollTrigger.update();
         hdr.classList.toggle('is-scrolled', scroll > 24);
         if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
       });
 
-      gsap.ticker.add(time => lenis.raf(time * 1000));
+      gsap.ticker.add(time => lenisInstance.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
-
-      document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-          const id = a.getAttribute('href');
-          if (id && id.length > 1 && document.querySelector(id)) {
-            e.preventDefault();
-            lenis.scrollTo(id, { offset: -74, duration: 1.2 });
-          }
-        });
-      });
     } else {
       const onNativeScroll = () => {
         const scroll = window.scrollY;
@@ -1074,6 +1081,17 @@
       window.addEventListener('scroll', onNativeScroll, { passive: true });
       onNativeScroll();
     }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id && id.length > 1 && document.querySelector(id)) {
+          e.preventDefault();
+          if (lenisInstance) lenisInstance.scrollTo(id, { offset: -74, duration: 1.2 });
+          else document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
 
     if (!reduceMotion && window.gsap && window.ScrollTrigger) {
       // 2. Masked Hero entrance
@@ -1114,9 +1132,11 @@
     }
 
     // 4b. CNC DrawSVG + MotionPath + ScrambleText (always bound to #replayCnc)
+    let cncTl = null;
     const playCnc = () => {
       if (!window.gsap || !window.DrawSVGPlugin || !window.MotionPathPlugin) return;
-      const cncTl = gsap.timeline();
+      cncTl?.kill();
+      cncTl = gsap.timeline();
       cncTl.set('#cncMainPath, .cnc-letter, .cnc-dim', { drawSVG: '0%' })
         .set('#cncSpark', { opacity: 1 })
         .to('#cncMainPath', { drawSVG: '100%', duration: 1.4, ease: 'power2.inOut' }, 0)
@@ -1145,14 +1165,14 @@
     const revNext = document.getElementById('revNext');
     if (reviewTrack && reviewMask) {
       let rx = 0, rHover = false, rDrag = false, lastX = 0, dragVel = 0, nudge = 0;
-      let tStartX = 0, tStartY = 0, tAxis = null;
+      let tStartX = 0, tStartY = 0, tAxis = null, tId = null;
 
       reviewMask.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') rHover = true; });
       reviewMask.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rHover = false; });
 
       // Mouse drag
       reviewMask.addEventListener('pointerdown', (e) => {
-        if (e.pointerType !== 'mouse') return;
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
         rDrag = true;
         lastX = e.clientX;
         dragVel = 0;
@@ -1177,7 +1197,8 @@
 
       // Native touch swipe with horizontal axis lock
       reviewMask.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
+        if (e.touches.length !== 1) { rDrag = false; tAxis = null; tId = null; return; }
+        tId = e.touches[0].identifier;
         tStartX = lastX = e.touches[0].clientX;
         tStartY = e.touches[0].clientY;
         tAxis = null;
@@ -1185,7 +1206,7 @@
         nudge = 0;
       }, { passive: true });
       reviewMask.addEventListener('touchmove', (e) => {
-        if (e.touches.length !== 1) return;
+        if (e.touches.length !== 1 || e.touches[0].identifier !== tId) { rDrag = false; tAxis = null; tId = null; return; }
         const cx = e.touches[0].clientX;
         const cy = e.touches[0].clientY;
         if (!tAxis) {
@@ -1196,16 +1217,18 @@
           if (tAxis === 'x') rDrag = true;
         }
         if (tAxis === 'x') {
-          e.preventDefault();
+          if (e.cancelable) e.preventDefault();
           const dx = cx - lastX;
           lastX = cx;
           rx += dx;
           dragVel = dx;
         }
       }, { passive: false });
-      const endTouchDrag = () => {
+      const endTouchDrag = (e) => {
+        if (e && e.type === 'touchend' && e.touches.length > 0) return;
         rDrag = false;
         tAxis = null;
+        tId = null;
       };
       reviewMask.addEventListener('touchend', endTouchDrag, { passive: true });
       reviewMask.addEventListener('touchcancel', endTouchDrag, { passive: true });
@@ -1259,16 +1282,85 @@
       });
     }
 
-    function togSeg(btn) {
-      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('is-on'));
-      btn.classList.add('is-on');
+    // Hero form controls and validation
+    const heroForm = document.getElementById('heroForm');
+    if (heroForm) {
+      const segBtns = heroForm.querySelectorAll('.form__seg button');
+      const taskInput = heroForm.querySelector('input[name="task"]');
+      const phoneInput = heroForm.querySelector('input[name="phone"]');
+      const cb = heroForm.querySelector('.form__cb');
+      const lbl = heroForm.querySelector('.form__consent');
+      const ok = document.getElementById('fOk');
+      const err = document.getElementById('fErr');
+      const clearMsgs = () => { ok.style.display = 'none'; err.style.display = 'none'; err.textContent = ''; };
+      const showErr = (msg, focusEl) => {
+        ok.style.display = 'none';
+        err.textContent = msg;
+        err.style.display = 'block';
+        focusEl?.focus();
+      };
+      segBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          segBtns.forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('is-on', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+          clearMsgs();
+        });
+      });
+      [taskInput, phoneInput].forEach(inp => inp?.addEventListener('input', clearMsgs));
+      cb?.addEventListener('change', () => {
+        if (cb.checked) {
+          cb.classList.remove('is-err');
+          lbl.classList.remove('is-err');
+        }
+        clearMsgs();
+      });
+      heroForm.addEventListener('submit', e => {
+        e.preventDefault();
+        if (taskInput.value.trim().length < 2) {
+          showErr('Коротко опишите задачу (минимум 2 символа).', taskInput);
+          return;
+        }
+        if (phoneInput.value.replace(/\D/g, '').length < 10) {
+          showErr('Введите корректный номер телефона (минимум 10 цифр).', phoneInput);
+          return;
+        }
+        if (!cb.checked) {
+          cb.classList.add('is-err');
+          lbl.classList.add('is-err');
+          showErr('Подтвердите согласие на обработку персональных данных.', cb);
+          return;
+        }
+        cb.classList.remove('is-err');
+        lbl.classList.remove('is-err');
+        err.style.display = 'none';
+        ok.style.display = 'block';
+      });
     }
-    function openSt(el) {
-      el.parentElement.querySelectorAll('.st').forEach(s => s.classList.remove('is-open'));
-      el.classList.add('is-open');
-    }
+
+    // Expanding strips interaction (pointer + keyboard)
+    const strips = [...document.querySelectorAll('.strips .st')];
+    const openStrip = (target) => {
+      strips.forEach(s => {
+        const on = s === target;
+        s.classList.toggle('is-open', on);
+        s.setAttribute('aria-expanded', String(on));
+      });
+    };
+    strips.forEach(s => {
+      s.addEventListener('mouseenter', () => openStrip(s));
+      s.addEventListener('click', () => openStrip(s));
+      s.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openStrip(s);
+        }
+      });
+    });
   </script>
-  <script src="mobile-nav.js?v=2"></script>
-  <script src="cookie-banner.js?v=2"></script>
+  <script src="mobile-nav.js?v=3"></script>
+  <script src="cookie-banner.js?v=3"></script>
 </body>
 </html>

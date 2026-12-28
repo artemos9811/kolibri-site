@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Контакты — РПК «Колибри» (Ижевск, ул. Пойма, 75г)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -227,7 +228,7 @@
         <a href="tel:+79128712225" class="tel-link">+7 (912) 871-22-25</a>
         <div class="icons">
           <a href="#" class="ico ico--max" title="MAX" aria-label="MAX"><img src="max-logo.svg" alt="MAX" /></a>
-          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
+          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
         </div>
       </div>
       <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
@@ -273,7 +274,7 @@
               </div>
               <em>↗</em>
             </a>
-            <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener" class="sw-row">
+            <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="sw-row">
               <small>ВКонтакте</small>
               <div class="val-row">
                 <span class="ico ico--vk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></span>
@@ -299,9 +300,9 @@
           </div>
 
           <div class="map-frame" data-lenis-prevent>
-            <iframe loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=53.190955%2C56.788731&z=16&pt=53.190955%2C56.788731%2Cpm2orl" title="РПК Колибри на Яндекс Картах — ул. Пойма, 75г"></iframe>
+            <iframe loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" allow="geolocation 'none'; camera 'none'; microphone 'none'" src="https://yandex.ru/map-widget/v1/?ll=53.190955%2C56.788731&z=16&pt=53.190955%2C56.788731%2Cpm2orl" title="РПК Колибри на Яндекс Картах — ул. Пойма, 75г"></iframe>
             <div class="map-float">
-              <a class="route-btn" href="https://yandex.ru/maps/?rtext=~56.788731%2C53.190955" target="_blank" rel="noopener">Построить маршрут ↗</a>
+              <a class="route-btn" href="https://yandex.ru/maps/?rtext=~56.788731%2C53.190955" target="_blank" rel="noopener noreferrer">Построить маршрут ↗</a>
             </div>
           </div>
         </div>
@@ -314,7 +315,7 @@
     <div class="container">
       <div class="footer__in">
         <span>© 2026 РПК «Колибри» · ИП Анисимова Мария Юрьевна</span>
-        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
+        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
       </div>
       <div class="footer__sub">
         <span>ОГРНИП 310184109500070 · ИНН 183511414748</span>
@@ -331,25 +332,63 @@
 
     if (!reduceMotion && window.Lenis) {
       const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+      window.__lenis = lenis;
       lenis.on('scroll', ({ scroll, limit }) => {
         hdr.classList.toggle('is-scrolled', scroll > 24);
         if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
       });
       const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
       requestAnimationFrame(raf);
+    } else {
+      const onNativeScroll = () => {
+        hdr.classList.toggle('is-scrolled', window.scrollY > 24);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (max > 0) prog.style.width = ((window.scrollY / max) * 100).toFixed(2) + '%';
+      };
+      window.addEventListener('scroll', onNativeScroll, { passive: true });
+      onNativeScroll();
     }
 
+    const fallbackCopy = (text) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+      return ok;
+    };
+
     document.querySelectorAll('[data-copy]').forEach(btn => {
+      const orig = btn.textContent;
+      let timer = null;
       btn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(btn.dataset.copy); } catch {}
-        const prev = btn.textContent;
-        btn.textContent = 'Скопировано ✓';
-        btn.classList.add('is-copied');
-        setTimeout(() => { btn.textContent = prev; btn.classList.remove('is-copied'); }, 1800);
+        const text = btn.dataset.copy || '';
+        let copied = false;
+        if (navigator.clipboard?.writeText) {
+          try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+        }
+        if (!copied) copied = fallbackCopy(text);
+        clearTimeout(timer);
+        if (copied) {
+          btn.textContent = 'Скопировано ✓';
+          btn.classList.add('is-copied');
+        } else {
+          btn.textContent = 'Не удалось скопировать';
+          btn.classList.remove('is-copied');
+        }
+        timer = setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('is-copied');
+        }, 1800);
       });
     });
   </script>
-  <script src="mobile-nav.js?v=2"></script>
-  <script src="cookie-banner.js?v=2"></script>
+  <script src="mobile-nav.js?v=3"></script>
+  <script src="cookie-banner.js?v=3"></script>
 </body>
 </html>

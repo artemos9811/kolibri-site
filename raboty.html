@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Наши работы — 158 реальных объектов РПК «Колибри» (Ижевск)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,6 +40,7 @@
     img { display: block; max-width: 100%; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
     :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    section[id] { scroll-margin-top: 84px; }
 
     .container { max-width: min(1680px, 92vw); margin: 0 auto; padding: 0 clamp(18px, 2.5vw, 40px); width: 100%; }
 
@@ -231,7 +233,7 @@
 
     .more-wrap { margin-top: 32px; display: flex; justify-content: center; }
     .btn-more {
-      display: inline-flex; align-items: center; gap: 8px;
+      display: none; align-items: center; gap: 8px;
       padding: 13px 28px; border-radius: 8px;
       border: 1px solid rgba(20, 22, 26, 0.16); background: var(--white);
       color: var(--ink); font-size: 14px; font-weight: 700;
@@ -241,7 +243,7 @@
 
     /* ================= FULLSCREEN LIGHTBOX ================= */
     .lightbox {
-      position: fixed; inset: 0; z-index: 200;
+      position: fixed; inset: 0; z-index: 1050;
       background: rgba(14, 17, 23, 0.94); backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; flex-direction: column;
       gap: 16px; padding: 24px;
@@ -370,7 +372,7 @@
         <a href="tel:+79128712225" class="tel-link">+7 (912) 871-22-25</a>
         <div class="icons">
           <a href="#" class="ico ico--max" title="MAX" aria-label="MAX"><img src="max-logo.svg" alt="MAX" /></a>
-          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
+          <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="ico ico--vk" title="ВКонтакте" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 17.5c-5.9 0-9.3-4-9.4-10.7h3c.1 4.9 2.2 7 3.9 7.4V6.8h2.8v4.2c1.7-.2 3.4-2.1 4-4.2h2.8c-.5 2.6-2.4 4.5-3.8 5.3 1.4.6 3.6 2.3 4.4 5.4h-3.1c-.7-2-2.3-3.6-4.4-3.8v3.8h-.2z"/></svg></a>
         </div>
       </div>
       <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
@@ -378,6 +380,7 @@
     <div class="scroll-prog" id="scrollProg"></div>
   </header>
 
+  <main>
   <!-- COMPACT HERO -->
   <section class="p-hero">
     <div class="container">
@@ -395,7 +398,7 @@
     <div class="container">
       <!-- Mobile sticky dropdown -->
       <div class="mob-filter" id="mobFilter">
-        <button type="button" class="mob-btn" id="mobCatBtn" aria-expanded="false" aria-controls="mobCatDrop">
+        <button type="button" class="mob-btn" id="mobCatBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mobCatDrop">
           <span class="mob-btn__left">
             <span class="mob-btn__label" id="mobCatLabel">Все работы</span>
             <span class="mob-btn__count" id="mobCatCount">158</span>
@@ -423,6 +426,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- SHARED CONTACTS -->
   <section class="contacts" id="contacts">
@@ -434,7 +438,7 @@
             <b class="num">+7 (912) 871-22-25</b>
           </div>
         </a>
-        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener" class="c-box" data-led-glow>
+        <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer" class="c-box" data-led-glow>
           <div class="c-box__in">
             <small>Соцсеть</small>
             <div class="c-box__row">
@@ -452,7 +456,7 @@
             </div>
           </div>
         </a>
-        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" class="c-box" data-led-glow>
+        <a href="https://yandex.ru/maps/?text=Ижевск, ул. Пойма, 75г" target="_blank" rel="noopener noreferrer" class="c-box" data-led-glow>
           <div class="c-box__in">
             <small>Цех в Ижевске</small>
             <b>ул. Пойма, 75г ↗</b>
@@ -467,7 +471,7 @@
     <div class="container">
       <div class="footer__in">
         <span>© 2026 РПК «Колибри» · ИП Анисимова Мария Юрьевна</span>
-        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
+        <span>Пн–Пт 9:00–18:00 · <a href="https://vk.ru/kolibri_reklamaizh" target="_blank" rel="noopener noreferrer">ВКонтакте</a> · <a href="mailto:kolibri_md@mail.ru">kolibri_md@mail.ru</a></span>
       </div>
       <div class="footer__sub">
         <span>ОГРНИП 310184109500070 · ИНН 183511414748</span>
@@ -480,7 +484,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр работы">
     <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
     <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее фото">←</button>
-    <img class="lb-img" id="lbImg" src="" alt="" />
+    <img class="lb-img" id="lbImg" alt="" />
     <div class="lb-bar">
       <span id="lbCat"></span>
       <span id="lbCount"></span>
@@ -491,29 +495,29 @@
 
   <script src="vendor/lenis.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hdr = document.querySelector('.header');
     const prog = document.getElementById('scrollProg');
     let lenisInstance = null;
 
-    if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
+    if (!reduceMotion && window.Lenis && window.gsap) {
       lenisInstance = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+      window.__lenis = lenisInstance;
       lenisInstance.on('scroll', ({ scroll, limit }) => {
-        ScrollTrigger.update();
         hdr.classList.toggle('is-scrolled', scroll > 24);
         if (limit > 0) prog.style.width = ((scroll / limit) * 100).toFixed(2) + '%';
       });
       gsap.ticker.add(t => lenisInstance.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
     } else {
-      window.addEventListener('scroll', () => {
+      const onNativeScroll = () => {
         hdr.classList.toggle('is-scrolled', window.scrollY > 24);
         const max = document.documentElement.scrollHeight - window.innerHeight;
         if (max > 0) prog.style.width = ((window.scrollY / max) * 100).toFixed(2) + '%';
-      }, { passive: true });
+      };
+      window.addEventListener('scroll', onNativeScroll, { passive: true });
+      onNativeScroll();
     }
 
     // Unified LED glow on Contacts cards
@@ -534,9 +538,28 @@
       });
     }
 
+    const isSafeUrl = (u) => {
+      if (typeof u !== 'string') return false;
+      const trimmed = u.trim();
+      if (!trimmed || /[\u0000-\u001F\u007F\\]/.test(trimmed)) return false;
+      try {
+        const parsed = new URL(trimmed, location.origin);
+        return parsed.protocol === 'https:' || parsed.origin === location.origin;
+      } catch {
+        return false;
+      }
+    };
+
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    };
+
     // Round-robin mix for "All works" so all 10 categories show up right away
     const mixAllCategories = (items) => {
-      const byCat = {};
+      const byCat = Object.create(null);
       items.forEach(it => { (byCat[it.cat] = byCat[it.cat] || []).push(it); });
       const keys = Object.keys(byCat);
       const out = [];
@@ -553,46 +576,65 @@
     };
 
     // Lightbox with keyboard + touch swipe
-    let lbList = [], lbIdx = 0;
+    let lbList = [], lbIdx = 0, prevLbFocus = null;
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
     const lbCat = document.getElementById('lbCat');
     const lbCount = document.getElementById('lbCount');
     const lbLink = document.getElementById('lbLink');
+    const lbClose = document.getElementById('lbClose');
     const renderLb = () => {
       const it = lbList[lbIdx];
-      if (!it) return;
+      if (!it || !isSafeUrl(it.url)) return;
       lbImg.src = it.url;
       lbImg.alt = `${it.catTitle} — фото ${it.num}`;
       lbCat.textContent = it.catTitle;
       lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
-      lbLink.href = `usluga.html?slug=${it.cat}`;
+      lbLink.href = `usluga.html?slug=${encodeURIComponent(it.cat)}`;
     };
     const openLb = (list, idx) => {
+      if (!list.length) return;
+      prevLbFocus = document.activeElement;
       lbList = list; lbIdx = idx; renderLb();
       lb.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
       if (lenisInstance) lenisInstance.stop();
+      lbClose.focus();
     };
     const closeLb = () => {
       lb.classList.remove('is-open');
-      if (lenisInstance) lenisInstance.start();
+      if (!document.querySelector('.mob-nav.is-open')) {
+        document.body.style.overflow = '';
+        if (lenisInstance) lenisInstance.start();
+      }
+      if (prevLbFocus && typeof prevLbFocus.focus === 'function') prevLbFocus.focus();
+      prevLbFocus = null;
     };
     const stepLb = (dir) => {
       if (!lbList.length) return;
       lbIdx = (lbIdx + dir + lbList.length) % lbList.length;
       renderLb();
     };
-    document.getElementById('lbClose').addEventListener('click', closeLb);
+    lbClose.addEventListener('click', closeLb);
     document.getElementById('lbPrev').addEventListener('click', () => stepLb(-1));
     document.getElementById('lbNext').addEventListener('click', () => stepLb(1));
     lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
 
-    let touchX = 0;
-    lbImg.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
-    lbImg.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].screenX - touchX;
-      if (Math.abs(dx) > 45) stepLb(dx < 0 ? 1 : -1);
+    let touchX = 0, touchY = 0, touchActive = false;
+    lb.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) { touchActive = false; return; }
+      touchActive = true;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
     }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (!touchActive || e.touches.length > 0 || !e.changedTouches.length) return;
+      touchActive = false;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    lb.addEventListener('touchcancel', () => { touchActive = false; }, { passive: true });
 
     // Mobile dropdown controls
     const mobFilter = document.getElementById('mobFilter');
@@ -615,54 +657,95 @@
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         if (lb.classList.contains('is-open')) closeLb();
-        else if (mobDrop.classList.contains('is-open')) setMobOpen(false);
+        else if (mobDrop.classList.contains('is-open')) { setMobOpen(false); mobBtn.focus(); }
       }
       if (!lb.classList.contains('is-open')) return;
       if (e.key === 'ArrowLeft') stepLb(-1);
       if (e.key === 'ArrowRight') stepLb(1);
     });
 
+    // Smooth anchors for #contacts
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id && id.length > 1 && document.querySelector(id)) {
+          e.preventDefault();
+          if (lenisInstance) lenisInstance.scrollTo(id, { offset: -74, duration: 1.0 });
+          else document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
     (async () => {
-      const res = await fetch('works-data.json');
-      const data = await res.json();
-      const { items, categories, total } = data;
-      const mixedAll = mixAllCategories(items);
-      const allCats = [{ id: 'all', title: 'Все работы', count: total }, ...categories];
-
-      document.getElementById('pStats').innerHTML = `
-        <span class="stat-pill"><b>${total}</b> реальных фото</span>
-        <span class="stat-pill"><b>${categories.length}</b> направлений</span>
-        <span class="stat-pill"><b>г. Ижевск</b> · ул. Пойма, 75г</span>`;
-
       const sideCats = document.getElementById('sideCats');
       const galTitle = document.getElementById('galTitle');
       const galMeta = document.getElementById('galMeta');
       const galGrid = document.getElementById('galGrid');
       const btnMore = document.getElementById('btnMore');
 
+      let data = null;
+      try {
+        const res = await fetch('works-data.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data = await res.json();
+      } catch {
+        galTitle.textContent = 'Не удалось загрузить работы';
+        galMeta.textContent = 'Обновите страницу или свяжитесь с нами по телефону +7 (912) 871-22-25.';
+        btnMore.style.display = 'none';
+        mobFilter.style.display = 'none';
+        return;
+      }
+
+      const safeItems = (Array.isArray(data.items) ? data.items : []).filter(it => isSafeUrl(it.url));
+      const categories = Array.isArray(data.categories) ? data.categories : [];
+      const total = safeItems.length;
+      const mixedAll = mixAllCategories(safeItems);
+      const allCats = [{ id: 'all', title: 'Все работы', count: total }, ...categories];
+
+      const pStats = document.getElementById('pStats');
+      const addPill = (boldText, restText) => {
+        const pill = el('span', 'stat-pill');
+        pill.appendChild(el('b', '', boldText));
+        pill.appendChild(document.createTextNode(restText));
+        pStats.appendChild(pill);
+      };
+      pStats.replaceChildren();
+      addPill(String(total), ' реальных фото');
+      addPill(String(categories.length), ' направлений');
+      addPill('г. Ижевск', ' · ул. Пойма, 75г');
+
       const PAGE = 18;
       let activeCat = 'all';
       let limit = PAGE;
 
-      const getList = () => activeCat === 'all' ? mixedAll : items.filter(x => x.cat === activeCat);
+      const getList = () => activeCat === 'all' ? mixedAll : safeItems.filter(x => x.cat === activeCat);
 
       const renderGallery = (appendFrom = 0) => {
         const list = getList();
-        const catObj = allCats.find(c => c.id === activeCat);
+        const catObj = allCats.find(c => c.id === activeCat) || allCats[0];
         galTitle.textContent = catObj.title;
         const shown = Math.min(limit, list.length);
         galMeta.textContent = `Показано ${shown} из ${list.length}`;
 
-        if (appendFrom === 0) galGrid.innerHTML = '';
+        if (appendFrom === 0) galGrid.replaceChildren();
         const newNodes = [];
         list.slice(appendFrom, shown).forEach((it, relIdx) => {
           const idx = appendFrom + relIdx;
-          const btn = document.createElement('button');
+          const btn = el('button', 'st1-card');
           btn.type = 'button';
-          btn.className = 'st1-card';
-          btn.innerHTML = `
-            <div class="st1-media"><img src="${it.url}" alt="${it.catTitle} — фото ${it.num}" loading="${idx > 5 ? 'lazy' : 'eager'}" /></div>
-            <div class="st1-cap"><strong>${it.catTitle}</strong><span>↗</span></div>`;
+
+          const media = el('div', 'st1-media');
+          const img = el('img');
+          img.src = it.url;
+          img.alt = `${it.catTitle} — фото ${it.num}`;
+          img.loading = idx > 5 ? 'lazy' : 'eager';
+          media.appendChild(img);
+
+          const cap = el('div', 'st1-cap');
+          cap.appendChild(el('strong', '', it.catTitle));
+          cap.appendChild(el('span', '', '↗'));
+
+          btn.append(media, cap);
           btn.addEventListener('click', () => openLb(list, idx));
           galGrid.appendChild(btn);
           newNodes.push(btn);
@@ -679,18 +762,25 @@
         } else {
           btnMore.style.display = 'none';
         }
-        if (window.ScrollTrigger) ScrollTrigger.refresh();
       };
 
       const selectCategory = (catId, scrollToTop = false) => {
         activeCat = catId;
         limit = PAGE;
-        const catObj = allCats.find(c => c.id === catId);
+        const catObj = allCats.find(c => c.id === catId) || allCats[0];
 
-        sideCats.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('is-on', b.dataset.id === catId));
-        mobDrop.querySelectorAll('.mob-opt').forEach(b => b.classList.toggle('is-on', b.dataset.id === catId));
+        sideCats.querySelectorAll('.side-btn').forEach(b => {
+          const on = b.dataset.id === catId;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        mobDrop.querySelectorAll('.mob-opt').forEach(b => {
+          const on = b.dataset.id === catId;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-selected', String(on));
+        });
         mobLabel.textContent = catObj.title;
-        mobCount.textContent = catObj.count;
+        mobCount.textContent = String(catObj.count);
         setMobOpen(false);
 
         renderGallery(0);
@@ -701,15 +791,16 @@
       };
 
       allCats.forEach(c => {
-        const sb = document.createElement('button');
-        sb.type = 'button'; sb.className = 'side-btn'; sb.dataset.id = c.id;
-        sb.innerHTML = `<strong>${c.title}</strong><span>${c.count}</span>`;
+        const sb = el('button', 'side-btn');
+        sb.type = 'button'; sb.dataset.id = c.id; sb.setAttribute('aria-pressed', 'false');
+        sb.append(el('strong', '', c.title), el('span', '', String(c.count)));
         sb.addEventListener('click', () => selectCategory(c.id, window.scrollY > 360));
         sideCats.appendChild(sb);
 
-        const mb = document.createElement('button');
-        mb.type = 'button'; mb.className = 'mob-opt'; mb.dataset.id = c.id; mb.setAttribute('role', 'option');
-        mb.innerHTML = `<strong>${c.title}</strong><span>${c.count}</span>`;
+        const mb = el('button', 'mob-opt');
+        mb.type = 'button'; mb.dataset.id = c.id;
+        mb.setAttribute('role', 'option'); mb.setAttribute('aria-selected', 'false');
+        mb.append(el('strong', '', c.title), el('span', '', String(c.count)));
         mb.addEventListener('click', () => selectCategory(c.id, true));
         mobDrop.appendChild(mb);
       });
@@ -720,22 +811,10 @@
         renderGallery(prev);
       });
 
-      // Smooth anchors for #contacts
-      document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-          const id = a.getAttribute('href');
-          if (id && id.length > 1 && document.querySelector(id)) {
-            e.preventDefault();
-            if (lenisInstance) lenisInstance.scrollTo(id, { offset: -74, duration: 1.0 });
-            else document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
-
       selectCategory('all', false);
     })();
   </script>
-  <script src="mobile-nav.js?v=2"></script>
-  <script src="cookie-banner.js?v=2"></script>
+  <script src="mobile-nav.js?v=3"></script>
+  <script src="cookie-banner.js?v=3"></script>
 </body>
 </html>

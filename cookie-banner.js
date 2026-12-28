@@ -55,7 +55,10 @@
 
   el.querySelectorAll('[data-cookie]').forEach(btn => {
     btn.addEventListener('click', () => {
-      try { localStorage.setItem(KEY, btn.dataset.cookie); } catch {}
+      const value = btn.dataset.cookie;
+      if (value !== 'all' && value !== 'necessary') return;
+      try { localStorage.setItem(KEY, value); } catch {}
+      window.dispatchEvent(new CustomEvent('kolibri:consent', { detail: { value } }));
       el.remove();
     });
   });
